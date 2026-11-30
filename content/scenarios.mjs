@@ -134,7 +134,7 @@ export function sharePath(kind, cfg) {
     return url.replace('https://firecalc.ai', '');
 }
 
-const baseRetirement = {
+export const baseRetirement = {
     taxRatePercent: 0,
     adjustForInflation: true,
     includeSS: false,

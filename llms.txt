@@ -42,6 +42,17 @@ Static pages. They open a share link. The browser runs the plan. They are not a 
 - [A crash in the first year](https://firecalc.ai/guides/market-crash-at-retirement): Named stress packs for 2000, 2008, and 2022. One path each
 - [Coast FIRE calculator](https://firecalc.ai/coast-fire-calculator): Zero contributions. The model does not solve for a coast number
 
+## Blog
+
+Dated posts. Static HTML. Each one links to guides and opens a share link. They are not a compute API.
+
+- [Blog](https://firecalc.ai/blog): Dated notes next to the evergreen guides. [RSS](https://firecalc.ai/blog/rss.xml)
+- [401(k), IRA, and HSA contribution limits for 2027](https://firecalc.ai/blog/401k-ira-hsa-contribution-limits-2027): The IRS figures for 2027, and what the annual room does not decide.
+- [How much do you need to retire at 40, 45, 50, or 55?](https://firecalc.ai/blog/how-much-to-retire-at-40-45-50-or-55): The 4% and 3.5% portfolios at several spending levels, with the arithmetic shown.
+- [Year-end FIRE checklist: Roth conversions, tax-loss harvesting, and maxing accounts](https://firecalc.ai/blog/year-end-fire-checklist): What has to happen in December, and what can wait for the tax deadline.
+- [Is the 4% rule still safe for early retirees?](https://firecalc.ai/blog/is-the-4-percent-rule-safe-for-early-retirees): Why a 30-year rule does not automatically cover a 50-year retirement.
+- [A FIRE plan for a family of four](https://firecalc.ai/blog/fire-plan-for-a-family-of-four): Two adults, two kids, and one spending number. What has to be inside it.
+
 ## Optional
 
 - [agents.txt](https://firecalc.ai/agents.txt): No account, no payment, and no public compute API. Local MCP on your computer. Draft link-only MCP is not a calculator.

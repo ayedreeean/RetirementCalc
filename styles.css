@@ -125,7 +125,7 @@ strong { font-weight: 600; }
     cursor: pointer; transition: background .2s var(--ease), color .2s var(--ease), box-shadow .2s var(--ease);
 }
 .tab:hover { color: var(--ink); }
-.tab.active { background: var(--surface); color: var(--ink); box-shadow: 0 1px 2px rgba(28,36,51,.08), 0 4px 10px -4px rgba(28,36,51,.12); }
+.tab.active, .tab[aria-current="page"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 2px rgba(28,36,51,.08), 0 4px 10px -4px rgba(28,36,51,.12); }
 .tab.active svg { color: var(--teal); }
 .tab:focus-visible { border-radius: var(--radius-pill); }
 
@@ -1027,6 +1027,10 @@ dialog.sheet::backdrop { background: rgba(28, 36, 51, .32); backdrop-filter: blu
 @media (max-width: 420px) {
     .honesty { grid-template-columns: 1fr; }
     .honesty > div { border-right: 0; }
+    .hub-page .header-inner { gap: 6px; padding: 0 10px; }
+    .hub-page .brand-name { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+    .hub-page .tabs { gap: 0; }
+    .hub-page .tab { padding: 8px 9px; font-size: .8rem; }
 }
 
 /* ------------------------------------------------------------------ Guides and email signup */
@@ -1091,7 +1095,11 @@ dialog.sheet::backdrop { background: rgba(28, 36, 51, .32); backdrop-filter: blu
 .signup-hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
 .token-note { margin-top: 12px; padding: 12px 14px; background: var(--sun-wash); border-radius: var(--radius); color: var(--ink-2); }
 
+.byline { margin: 10px 0 0; color: var(--muted); font-size: .92rem; }
+.byline strong { color: var(--ink-2); font-weight: 650; }
+.guide-table-scroll { overflow-x: auto; max-width: 74ch; -webkit-overflow-scrolling: touch; }
 .year-table { width: 100%; max-width: 74ch; border-collapse: collapse; margin-top: 14px; font-size: .92rem; }
+.guide-table-scroll .year-table { max-width: none; min-width: 36rem; }
 .year-table th, .year-table td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line-2); }
 .year-table th { font-size: .72rem; letter-spacing: .05em; text-transform: uppercase; color: var(--faint); font-weight: 700; }
 .year-table td:last-child, .year-table th:last-child { text-align: right; }

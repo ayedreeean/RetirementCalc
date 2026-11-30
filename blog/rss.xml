@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>FIREcalc blog</title>
+    <link>https://firecalc.ai/blog</link>
+    <description>Dated notes on contribution limits, withdrawal rates, and early-retirement checklists from FIREcalc.</description>
+    <language>en-us</language>
+    <lastBuildDate>Mon, 30 Nov 2026 12:00:00 GMT</lastBuildDate>
+    <atom:link href="https://firecalc.ai/blog/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>401(k), IRA, and HSA contribution limits for 2027</title>
+      <link>https://firecalc.ai/blog/401k-ira-hsa-contribution-limits-2027</link>
+      <guid isPermaLink="true">https://firecalc.ai/blog/401k-ira-hsa-contribution-limits-2027</guid>
+      <pubDate>Mon, 30 Nov 2026 12:00:00 GMT</pubDate>
+      <description>IRS figures for 2027: a $25,500 401(k) deferral, a $7,500 IRA limit, and HSA limits of $4,500 or $9,000. What that annual room means for a FIRE plan.</description>
+    </item>
+    <item>
+      <title>How much do you need to retire at 40, 45, 50, or 55?</title>
+      <link>https://firecalc.ai/blog/how-much-to-retire-at-40-45-50-or-55</link>
+      <guid isPermaLink="true">https://firecalc.ai/blog/how-much-to-retire-at-40-45-50-or-55</guid>
+      <pubDate>Mon, 30 Nov 2026 12:00:00 GMT</pubDate>
+      <description>Portfolio size at 4% and 3.5% for several spending levels, and why retiring at 40 is a longer test than retiring at 55. The multiplication is shown.</description>
+    </item>
+    <item>
+      <title>Year-end FIRE checklist: Roth conversions, tax-loss harvesting, and maxing accounts</title>
+      <link>https://firecalc.ai/blog/year-end-fire-checklist</link>
+      <guid isPermaLink="true">https://firecalc.ai/blog/year-end-fire-checklist</guid>
+      <pubDate>Mon, 30 Nov 2026 12:00:00 GMT</pubDate>
+      <description>A December FIRE checklist: Roth conversions, tax-loss harvesting, 401(k) deferrals, IRA and HSA deadlines, and a rebalance. What can wait until April.</description>
+    </item>
+    <item>
+      <title>Is the 4% rule still safe for early retirees?</title>
+      <link>https://firecalc.ai/blog/is-the-4-percent-rule-safe-for-early-retirees</link>
+      <guid isPermaLink="true">https://firecalc.ai/blog/is-the-4-percent-rule-safe-for-early-retirees</guid>
+      <pubDate>Mon, 30 Nov 2026 12:00:00 GMT</pubDate>
+      <description>The 4% rule came from 30-year US historical studies. A longer early retirement is a different test. What FIREcalc’s 1975–2024 sample shows, and what it leaves out.</description>
+    </item>
+    <item>
+      <title>A FIRE plan for a family of four</title>
+      <link>https://firecalc.ai/blog/fire-plan-for-a-family-of-four</link>
+      <guid isPermaLink="true">https://firecalc.ai/blog/fire-plan-for-a-family-of-four</guid>
+      <pubDate>Mon, 30 Nov 2026 12:00:00 GMT</pubDate>
+      <description>How a family of four puts spending, health insurance, college, and two Social Security benefits into one FIRE plan. The calculator has no per-child field.</description>
+    </item>
+  </channel>
+</rss>
