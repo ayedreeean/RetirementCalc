@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { engine } from './mcp/engine.mjs';
 import { CONSENT_TEXT, SOURCES, ALLOWED_RETURNS } from './functions/_lib/signup.js';
 import { PLANS, runSavings, runRetirement, swrPlan } from './content/scenarios.mjs';
+import { claimFactor, careerAverage } from './content/ss-estimate.mjs';
 
 const { FirecalcSim: Sim, FirecalcIO: IO, FirecalcPacks: Packs } = engine;
 const read = (path) => readFileSync(path, 'utf8');
@@ -204,7 +205,9 @@ const NEW_PAGES = [
     ['coast-fire-calculator.html', '/coast-fire-calculator', 'coast-fire-calculator'],
     ['fire-number-calculator.html', '/fire-number-calculator', 'fire-number-calculator'],
     ['lean-fire-calculator.html', '/lean-fire-calculator', 'lean-fire-calculator'],
-    ['barista-fire-calculator.html', '/barista-fire-calculator', 'barista-fire-calculator']
+    ['barista-fire-calculator.html', '/barista-fire-calculator', 'barista-fire-calculator'],
+    ['fat-fire-calculator.html', '/fat-fire-calculator', 'fat-fire-calculator'],
+    ['social-security-early-retirement-calculator.html', '/social-security-early-retirement-calculator', 'social-security-early-retirement-calculator']
 ];
 
 test('new guides and calculator pages are static HTML with real engine numbers', () => {
@@ -320,4 +323,57 @@ test('new guides and calculator pages are static HTML with real engine numbers',
     const coastSave = runSavings(PLANS.coast);
     assert.match(coast, new RegExp(`the median path takes ${coastSave.median} years`));
     assert.match(coast, /does not solve for/);
+
+    const ssGuide = read('guides/social-security-early-retirement.html');
+    assert.match(ssGuide, /70\.0%/);
+    assert.match(ssGuide, /86\.7%/);
+    assert.match(ssGuide, /93\.3%/);
+    assert.match(ssGuide, /124\.0%/);
+    assert.match(ssGuide, /35 highest/);
+    assert.match(ssGuide, /social-security-early-retirement-calculator/);
+
+    const at50 = read('guides/retire-at-50.html');
+    assert.match(at50, /\$2,285,714/);
+    assert.match(at50, /\$2,000,000/);
+    assert.match(at50, /fire-number-calculator/);
+    const at45 = read('guides/retire-at-45.html');
+    assert.match(at45, /\$1,750,000/);
+    assert.match(at45, /\$2,000,000/);
+    assert.match(at45, /spending ÷ 0\.04|spending ÷ 0.04|× 25/);
+
+    const fatCalc = read('fat-fire-calculator.html');
+    assert.match(fatCalc, /\$4,500,000/);
+    assert.match(fatCalc, /\$180,000/);
+    assert.match(fatCalc, /guides\/fat-fire/);
+});
+
+test('early-retirement Social Security factors match the SSA whole-year chart', () => {
+    const pct = (age) => Math.round(claimFactor(age) * 1000) / 10;
+    assert.equal(pct(62), 70);
+    assert.equal(pct(63), 75);
+    assert.equal(pct(64), 80);
+    assert.equal(pct(65), 86.7);
+    assert.equal(pct(66), 93.3);
+    assert.equal(pct(67), 100);
+    assert.equal(pct(68), 108);
+    assert.equal(pct(69), 116);
+    assert.equal(pct(70), 124);
+    assert.equal(claimFactor(61), null);
+    assert.equal(claimFactor(71), null);
+    const early = careerAverage(25, 70000);
+    assert.equal(early.zeros, 10);
+    assert.equal(early.counted, 25);
+    assert.equal(early.sum, 25 * 70000);
+    assert.equal(early.aime, (25 * 70000) / 420);
+    assert.equal(early.ratio, 25 / 35);
+    const full = careerAverage(40, 80000);
+    assert.equal(full.zeros, 0);
+    assert.equal(full.counted, 35);
+    assert.equal(full.ratio, 1);
+    assert.equal(full.aime, (35 * 80000) / 420);
+    const browser = read('ss-estimator.js');
+    const lib = read('content/ss-estimate.mjs').replace(/^export /gm, '');
+    assert.ok(browser.startsWith(lib));
+    assert.doesNotMatch(browser, /fetch\(|XMLHttpRequest|WebSocket|bend point \$/);
+    assert.match(browser, /Estimate, not an SSA benefit|not an SSA benefit/);
 });

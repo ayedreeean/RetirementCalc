@@ -1095,6 +1095,10 @@ dialog.sheet::backdrop { background: rgba(28, 36, 51, .32); backdrop-filter: blu
 .year-table th, .year-table td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line-2); }
 .year-table th { font-size: .72rem; letter-spacing: .05em; text-transform: uppercase; color: var(--faint); font-weight: 700; }
 .year-table td:last-child, .year-table th:last-child { text-align: right; }
+.ss-estimate select { width: 100%; }
+.ss-estimate .btn { margin-top: 8px; }
+#ss-result { margin-top: 16px; }
+#ss-result:empty { display: none; margin: 0; }
 .guide-prose-wide { max-width: none; }
 .guide-group { margin-top: 28px; }
 .guide-group h2 { font-family: var(--font-display); font-weight: 560; font-size: 1.45rem; letter-spacing: -.02em; }

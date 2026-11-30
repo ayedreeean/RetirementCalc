@@ -705,8 +705,8 @@
                     indexHtml.includes("gtag/js?id=G-57CCGCXNJT") && indexHtml.includes("gtag('config', 'G-57CCGCXNJT')"));
                 test('Homepage title and description name the calculator',
                     'title and description',
-                    indexHtml.includes('free FIRE and retirement calculator') && indexHtml.includes('name="description"') ? 'present' : 'missing',
-                    indexHtml.includes('<title>FIREcalc — free FIRE and retirement calculator</title>') && indexHtml.includes('today’s dollars'));
+                    indexHtml.includes('FIREcalc retirement calculator') && indexHtml.includes('name="description"') ? 'present' : 'missing',
+                    indexHtml.includes('<title>FIREcalc — Free FIRE Retirement Calculator | When Can I Retire?</title>') && indexHtml.includes('today’s dollars'));
                 const shareTag = (indexHtml.match(/<div class="share-container"[^>]*>/) || [''])[0];
                 test('Share button is not hidden',
                     'visible',

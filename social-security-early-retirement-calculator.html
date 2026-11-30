@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Social Security early retirement calculator — FIREcalc</title>
+    <link rel="canonical" href="https://firecalc.ai/social-security-early-retirement-calculator">
+    <link rel="describedby" href="/llms.txt" type="text/plain">
+    <meta name="description" content="Estimate how zero-earning years and claiming age change a Social Security benefit if you retire early. Runs in your browser. An estimate, not an SSA calculation.">
+    <meta property="og:title" content="Social Security early retirement calculator — FIREcalc">
+    <meta property="og:description" content="Estimate how zero-earning years and claiming age change a Social Security benefit if you retire early. Runs in your browser. An estimate, not an SSA calculation.">
+    <meta property="og:url" content="https://firecalc.ai/social-security-early-retirement-calculator">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="FIREcalc">
+    <meta property="og:image" content="https://firecalc.ai/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="FIREcalc: a savings path chart rising toward a dashed goal line, on a warm off-white background.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://firecalc.ai/og-image.png">
+    <meta name="twitter:title" content="Social Security early retirement calculator — FIREcalc">
+    <meta name="twitter:description" content="Estimate how zero-earning years and claiming age change a Social Security benefit if you retire early. Runs in your browser. An estimate, not an SSA calculation.">
+    <meta name="theme-color" content="#FAF8F4">
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://firecalc.ai/social-security-early-retirement-calculator","name":"Social Security early retirement calculator","url":"https://firecalc.ai/social-security-early-retirement-calculator","description":"Estimate how zero-earning years and claiming age change a Social Security benefit if you retire early. Runs in your browser. An estimate, not an SSA calculation.","isPartOf":{"@type":"WebSite","name":"FIREcalc","url":"https://firecalc.ai/"}},{"@type":"Article","headline":"Social Security early retirement calculator","description":"Estimate how zero-earning years and claiming age change a Social Security benefit if you retire early. Runs in your browser. An estimate, not an SSA calculation.","datePublished":"2026-11-23","dateModified":"2026-11-23","author":{"@type":"Organization","name":"FIREcalc","url":"https://firecalc.ai/"},"publisher":{"@type":"Organization","name":"FIREcalc","url":"https://firecalc.ai/"},"image":"https://firecalc.ai/og-image.png","mainEntityOfPage":"https://firecalc.ai/social-security-early-retirement-calculator"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FIREcalc","item":"https://firecalc.ai/"},{"@type":"ListItem","position":2,"name":"Social Security early retirement calculator","item":"https://firecalc.ai/social-security-early-retirement-calculator"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is this an official Social Security calculation?","acceptedAnswer":{"@type":"Answer","text":"No. It is an estimate of two rules: zeros in the 35-year average, and the claiming-age percentage for a full retirement age of 67. It does not wage-index your earnings, apply bend points, or contact the Social Security Administration."}},{"@type":"Question","name":"What does a zero year change here?","acceptedAnswer":{"@type":"Answer","text":"If you enter fewer than 35 years, each missing year is a zero. The average is the years you entered divided by 35, when every working year uses the same wage. SSA’s benefit usually falls by less than that, because the 90%, 32%, and 15% formula is progressive."}},{"@type":"Question","name":"Why is age 62 equal to 70%?","acceptedAnswer":{"@type":"Answer","text":"For full retirement age 67, age 62 is 60 months early. The first 36 months reduce the benefit by 5/9 of 1% each, and the next 24 months by 5/12 of 1% each. That is a 30% reduction, so the benefit is 70% of the primary insurance amount."}},{"@type":"Question","name":"Does the retirement calculator apply the zero years?","acceptedAnswer":{"@type":"Answer","text":"No. You type a monthly amount at full retirement age, and it applies 0.70 at 62 and 1.24 at 70. Put a figure from your Social Security statement in that box. Do not also shrink it for zeros if the statement already assumed you would stop working."}}]}]}
+    </script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-57CCGCXNJT"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-57CCGCXNJT');
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..650&amp;family=Inter:wght@400..700&amp;display=swap" rel="stylesheet">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon-192x192.png">
+    <link rel="manifest" href="/manifest.json">
+    <link rel="stylesheet" href="/styles.css?v=16">
+</head>
+<body class="hub-page">
+    <a href="#main" class="skip-to-content">Skip to content</a>
+    <div class="sky" aria-hidden="true"></div>
+    <header class="app-header" role="banner">
+        <div class="header-inner">
+            <a class="brand" href="/" aria-label="FIREcalc home"><svg class="brand-mark" viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><defs><linearGradient id="brandSun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBC77A"/><stop offset="1" stop-color="#EE8F3A"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="#0F7B6C"/><circle cx="16" cy="19.5" r="7.5" fill="url(#brandSun)"/><rect x="3" y="19.5" width="26" height="10" fill="#0F7B6C"/><path d="M5.5 24.5l5.5-2.8 4.6 1.8 5.6-5.4 5.3-2.6" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="brand-name">FIREcalc</span></a>
+            <nav class="tabs" aria-label="Site">
+                <a class="tab" href="/">Calculator</a>
+                <a class="tab" href="/guides">Guides</a>
+                <a class="tab" href="/ai"><span class="lbl-long">Agent &amp; plugins</span><span class="lbl-short">Agents</span></a>
+            </nav>
+            <div class="header-actions"><a class="header-link" href="/llms-full.txt">Methodology</a></div>
+        </div>
+    </header>
+    <main id="main" class="hub guide" tabindex="-1">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="/">FIREcalc</a> · <a href="/guides">Guides</a> · <span aria-current="page">Social Security calculator</span></nav>
+        <div class="intro">
+            <p class="eyebrow"><span class="eyebrow-dot"></span>Calculator</p>
+            <h1 class="display">Social Security early retirement calculator</h1>
+            <p class="lede">This estimates two effects of retiring early. Zero years lower the 35-year average of earnings. Claiming age then sets the check at 70% of the primary insurance amount at 62, 100% at 67, and 124% at 70, when full retirement age is 67. It is an estimate, not a Social Security Administration calculation. A typed $2,000 at full retirement age is $1,400 a month at 62 on the retirement calculator.</p>
+            <div class="hero-actions"><a class="btn btn-primary" href="/?tab=retirement&amp;retirementAge=55&amp;retirementSavings=900000&amp;annualWithdrawal=52000&amp;retirementStockAllocation=55&amp;withdrawalAdjustment=true&amp;taxRate=0&amp;taxMode=simple&amp;retirementLifeExpectancy=35&amp;simulationCount=1000&amp;retirementReturnMode=shuffled&amp;includeSS=true&amp;ssMonthlyBenefit=2000&amp;ssClaimingAge=62&amp;includeSpouseSS=false&amp;spouseSSMonthlyBenefit=1500&amp;spouseSSClaimingAge=67&amp;includeOtherIncome=false&amp;monthlyPension=0&amp;pensionStartAge=65&amp;monthlyOtherIncome=0&amp;otherIncomeDuration=0&amp;seed=246813">Open a claim at 62</a><a class="btn btn-primary" href="/?tab=retirement&amp;retirementAge=55&amp;retirementSavings=900000&amp;annualWithdrawal=52000&amp;retirementStockAllocation=55&amp;withdrawalAdjustment=true&amp;taxRate=0&amp;taxMode=simple&amp;retirementLifeExpectancy=35&amp;simulationCount=1000&amp;retirementReturnMode=shuffled&amp;includeSS=true&amp;ssMonthlyBenefit=2000&amp;ssClaimingAge=67&amp;includeSpouseSS=false&amp;spouseSSMonthlyBenefit=1500&amp;spouseSSClaimingAge=67&amp;includeOtherIncome=false&amp;monthlyPension=0&amp;pensionStartAge=65&amp;monthlyOtherIncome=0&amp;otherIncomeDuration=0&amp;seed=246813">Open a claim at 67</a><a class="btn btn-ghost" href="/guides/social-security-early-retirement">Read the calculation steps</a></div>
+            <p class="hero-hint">The form does not call a server. It does not wage-index earnings, apply bend points, or apply the earnings test. The buttons open the retirement calculator, which multiplies a full-retirement-age amount by the claiming-age factor and still does not compute a benefit from wages.</p>
+        </div>
+        <dl class="honesty" aria-label="Sample and method">
+            <div><dt>Sample</dt><dd>1975–2024, 50 years</dd></div>
+            <div><dt>Assets</dt><dd>S&amp;P 500 and 10-yr Treasuries</dd></div>
+            <div><dt>Not in the sample</dt><dd>1966 and 1973–74</dd></div>
+            <div><dt>Framing</dt><dd>An illustration, not advice</dd></div>
+            <a class="honesty-link" href="/llms-full.txt">Methodology</a>
+        </dl>
+        <div class="guide-prose">
+            
+            <p>Full retirement age 67 is the age for someone born in 1960 or later. The percentages below are that case only. The wage you type is one number for every working year, in the dollars you type. It is a stand-in for indexed earnings, not an SSA average. The monthly amount is your own full-retirement-age estimate. The form does not derive it from the wage.</p>
+            <form id="ss-estimate" class="ss-estimate" action="#ss-result" onsubmit="return false">
+                <h2>Your years, your full-retirement-age amount, and a claiming age</h2>
+                <div class="field-grid">
+                    <div class="field">
+                        <div class="field-label"><label for="ss-years">Years of covered earnings when you stop</label></div>
+                        <div class="input-wrap" data-suffix="yrs"><input id="ss-years" type="number" min="0" max="50" value="25" inputmode="numeric"></div>
+                    </div>
+                    <div class="field">
+                        <div class="field-label"><label for="ss-wage">Same annual earnings in each of those years</label></div>
+                        <div class="input-wrap" data-prefix="$"><input id="ss-wage" type="text" inputmode="decimal" value="70,000" autocomplete="off"></div>
+                    </div>
+                </div>
+                <div class="field-grid">
+                    <div class="field">
+                        <div class="field-label"><label for="ss-pia">Monthly benefit at full retirement age</label></div>
+                        <div class="input-wrap" data-prefix="$"><input id="ss-pia" type="text" inputmode="decimal" value="2,000" autocomplete="off"></div>
+                    </div>
+                    <div class="field">
+                        <div class="field-label"><label for="ss-age">Claiming age</label></div>
+                        <div class="select-wrap"><select id="ss-age"><option value="62" selected>62</option><option value="63">63</option><option value="64">64</option><option value="65">65</option><option value="66">66</option><option value="67">67</option><option value="68">68</option><option value="69">69</option><option value="70">70</option></select></div>
+                    </div>
+                </div>
+                <p class="field-note">Estimate, not SSA. Nothing on this form is sent to a server. The default $2,000 is an example input, the same one the guide uses. It is not an average benefit.</p>
+                <div id="ss-result" aria-live="polite"></div>
+                <p><a id="ss-open" class="btn btn-primary" href="/?tab=retirement&amp;retirementAge=55&amp;retirementSavings=900000&amp;annualWithdrawal=52000&amp;retirementStockAllocation=55&amp;withdrawalAdjustment=true&amp;taxRate=0&amp;taxMode=simple&amp;retirementLifeExpectancy=35&amp;simulationCount=1000&amp;retirementReturnMode=shuffled&amp;includeSS=true&amp;ssMonthlyBenefit=2000&amp;ssClaimingAge=62&amp;includeSpouseSS=false&amp;spouseSSMonthlyBenefit=1500&amp;spouseSSClaimingAge=67&amp;includeOtherIncome=false&amp;monthlyPension=0&amp;pensionStartAge=65&amp;monthlyOtherIncome=0&amp;otherIncomeDuration=0&amp;seed=246813">Use this full-retirement-age amount in the retirement calculator</a></p>
+            </form>
+            <p>The link keeps the guide’s example portfolio: age 55, $900,000, spending $52,000, and it turns Social Security on at the claiming age you picked. It passes the full-retirement-age amount you typed, because the retirement calculator applies the age factor itself. On that example with Social Security off, 767 of 1,000 shuffled paths kept a balance above zero for every year of the horizon. With the $2,000 benefit claimed at 67, 949 of 1,000 shuffled paths kept a balance above zero for every year of the horizon.</p>
+            <p class="callout">The reduction chart, the 35-year steps, and the portfolio counts are on the <a href="/guides/social-security-early-retirement">Social Security guide</a>. This page does not replace <a href="https://www.ssa.gov/benefits/retirement/planner/1960.html">SSA’s claiming chart</a>.</p>
+            <h2>Questions people ask next</h2>
+            <h3>Is this an official Social Security calculation?</h3><p>No. It is an estimate of two rules: zeros in the 35-year average, and the claiming-age percentage for a full retirement age of 67. It does not wage-index your earnings, apply bend points, or contact the Social Security Administration.</p><h3>What does a zero year change here?</h3><p>If you enter fewer than 35 years, each missing year is a zero. The average is the years you entered divided by 35, when every working year uses the same wage. SSA’s benefit usually falls by less than that, because the 90%, 32%, and 15% formula is progressive.</p><h3>Why is age 62 equal to 70%?</h3><p>For full retirement age 67, age 62 is 60 months early. The first 36 months reduce the benefit by 5/9 of 1% each, and the next 24 months by 5/12 of 1% each. That is a 30% reduction, so the benefit is 70% of the primary insurance amount.</p><h3>Does the retirement calculator apply the zero years?</h3><p>No. You type a monthly amount at full retirement age, and it applies 0.70 at 62 and 1.24 at 70. Put a figure from your Social Security statement in that box. Do not also shrink it for zeros if the statement already assumed you would stop working.</p>
+        </div>
+        <form class="plan-signup" id="email-plan" data-signup action="/api/signup" method="post" data-source="social-security-early-retirement-calculator">
+            <h2 id="signup-title">Email me my plan</h2>
+            <p class="signup-note">Save the example plan linked above. A monthly re-check is why the list exists. Sending is not connected yet, so this only stores the signup. Open the calculator, change the numbers, and save again from the results if you want your own link instead.</p>
+            <div class="signup-hp" aria-hidden="true"><label>Company website <input type="text" name="fc_website" tabindex="-1" autocomplete="off" value=""></label></div>
+            <div class="signup-row">
+                <label class="sr-only" for="email-social-security-early-retirement-calculator">Email</label>
+                <input id="email-social-security-early-retirement-calculator" type="email" name="email" required maxlength="254" autocomplete="email" inputmode="email" placeholder="you@example.com">
+                <button type="submit" class="btn btn-primary">Save my plan link</button>
+            </div>
+            <label class="signup-consent"><input type="checkbox" name="consent" value="yes" required><span>I agree to let FIREcalc store my email address, the time of this request, this consent, and the share link on this page. The share link contains the calculator inputs in the address. I want that link saved so FIREcalc can email it to me and send a monthly reminder to re-check the plan. I can delete this signup at any time.</span></label>
+            <input type="hidden" name="source" value="social-security-early-retirement-calculator">
+            <input type="hidden" name="plan_url" value="https://firecalc.ai/?tab=retirement&amp;retirementAge=55&amp;retirementSavings=900000&amp;annualWithdrawal=52000&amp;retirementStockAllocation=55&amp;withdrawalAdjustment=true&amp;taxRate=0&amp;taxMode=simple&amp;retirementLifeExpectancy=35&amp;simulationCount=1000&amp;retirementReturnMode=shuffled&amp;includeSS=true&amp;ssMonthlyBenefit=2000&amp;ssClaimingAge=62&amp;includeSpouseSS=false&amp;spouseSSMonthlyBenefit=1500&amp;spouseSSClaimingAge=67&amp;includeOtherIncome=false&amp;monthlyPension=0&amp;pensionStartAge=65&amp;monthlyOtherIncome=0&amp;otherIncomeDuration=0&amp;seed=246813">
+            <input type="hidden" name="return_to" value="/social-security-early-retirement-calculator">
+            <p class="signup-status" role="status"></p>
+            <p class="signup-fine">Delete it anytime on the <a href="/unsubscribe">unsubscribe page</a>. Details are in the <a href="/privacy-policy.html">privacy policy</a>.</p>
+        </form>
+        <nav class="guide-more" aria-label="More guides"><h2>Related guides</h2><ul class="guide-grid"><li><a class="guide-card" href="/guides/social-security-early-retirement"><strong>Social Security if you retire early</strong><span>35 highest years, zero years, and the claim-age chart.</span></a></li><li><a class="guide-card" href="/guides/retire-at-50"><strong>Retire at 50</strong><span>How much money a given spending level needs at 50.</span></a></li><li><a class="guide-card" href="/guides/retire-at-45"><strong>Retire at 45</strong><span>How much money a given spending level needs at 45.</span></a></li><li><a class="guide-card" href="/fire-number-calculator"><strong>FIRE number calculator</strong><span>Opens a $48,000 spending example, filled in.</span></a></li></ul><p><a href="/guides">All guides</a></p></nav>
+        <footer class="hub-footer"><nav aria-label="Footer"><a href="/">Calculator</a><a href="/guides">Guides</a><a href="/ai">Agent &amp; plugins</a><a href="/llms-full.txt">Methodology</a><a href="/privacy-policy.html">Privacy</a><a href="/unsubscribe">Unsubscribe</a></nav><p>FIREcalc is a planning sketch, not financial advice. Calculations run in your browser. A share link you choose to email is stored only if you opt in.</p></footer>
+    </main>
+    <script defer src="/signup.js?v=1"></script>
+    <script defer src="/ss-estimator.js?v=1"></script>
+</body>
+</html>
