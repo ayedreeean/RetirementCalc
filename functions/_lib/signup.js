@@ -31,7 +31,9 @@ export const SOURCES = new Set([
     'coast-fire-calculator',
     'fire-number-calculator',
     'lean-fire-calculator',
-    'barista-fire-calculator'
+    'barista-fire-calculator',
+    'fat-fire-calculator',
+    'social-security-early-retirement-calculator'
 ]);
 
 export const ALLOWED_RETURNS = new Set([
@@ -59,6 +61,8 @@ export const ALLOWED_RETURNS = new Set([
     '/fire-number-calculator',
     '/lean-fire-calculator',
     '/barista-fire-calculator',
+    '/fat-fire-calculator',
+    '/social-security-early-retirement-calculator',
     '/unsubscribe'
 ]);
 

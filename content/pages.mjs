@@ -1,6 +1,7 @@
 // Static copy for the guide and calculator pages.
 // Numbers are filled from content/scenarios.mjs when the pages are rendered.
 // The published HTML is what the site serves. This file does not run in the browser.
+import { changeLabel, percentOfPia, CLAIM_AGES } from './ss-estimate.mjs';
 
 export const CARDS = {
     'when-can-i-retire': ['/guides/when-can-i-retire', 'When can I retire?', 'Years to a goal in today’s dollars.'],
@@ -12,19 +13,21 @@ export const CARDS = {
     'fat-fire': ['/guides/fat-fire', 'Fat FIRE', 'The same test at a high budget.'],
     'barista-fire': ['/guides/barista-fire', 'Barista FIRE', 'Part-time pay next to a portfolio that is not enough on its own.'],
     'retire-at-40': ['/guides/retire-at-40', 'Retire at 40', 'A 50-year horizon has one complete window in this sample.'],
-    'retire-at-45': ['/guides/retire-at-45', 'Retire at 45', 'What 25× spending looks like with eleven years to save.'],
-    'retire-at-50': ['/guides/retire-at-50', 'Retire at 50', 'A 40-year retirement and the savings path that reaches it.'],
+    'retire-at-45': ['/guides/retire-at-45', 'Retire at 45', 'How much money a given spending level needs at 45.'],
+    'retire-at-50': ['/guides/retire-at-50', 'Retire at 50', 'How much money a given spending level needs at 50.'],
     'sequence-of-returns': ['/guides/sequence-of-returns', 'Sequence of returns', 'Same plan, eleven start years, very different endings.'],
     'roth-conversion-ladder': ['/guides/roth-conversion-ladder', 'Roth conversion ladder', 'The five-year rule, and the tax the portfolio has to fund.'],
     'retiring-early-with-kids': ['/guides/retiring-early-with-kids', 'Retiring early with kids', 'College and health premiums live inside the spending number.'],
     'safe-withdrawal-rate': ['/guides/safe-withdrawal-rate', 'Safe withdrawal rate', '4%, 3.5%, 3.25%, and 3% on one portfolio.'],
     'fire-number': ['/guides/fire-number', 'What is my FIRE number?', 'Spending divided by the withdrawal rate you are willing to test.'],
-    'social-security-early-retirement': ['/guides/social-security-early-retirement', 'Social Security', 'Claiming at 62, 67, or 70 after years with no check.'],
+    'social-security-early-retirement': ['/guides/social-security-early-retirement', 'Social Security if you retire early', '35 highest years, zero years, and the claim-age chart.'],
     'market-crash-at-retirement': ['/guides/market-crash-at-retirement', 'A crash in year one', '2000, 2008, and 2022 replayed on one plan.'],
     'coast-fire-calculator': ['/coast-fire-calculator', 'Coast FIRE calculator', 'Opens the savings tool with new contributions at zero.'],
     'fire-number-calculator': ['/fire-number-calculator', 'FIRE number calculator', 'Opens a $48,000 spending example, filled in.'],
     'lean-fire-calculator': ['/lean-fire-calculator', 'Lean FIRE calculator', 'Opens the $32,000 spending example.'],
-    'barista-fire-calculator': ['/barista-fire-calculator', 'Barista FIRE calculator', 'Opens the part-time-income example.']
+    'barista-fire-calculator': ['/barista-fire-calculator', 'Barista FIRE calculator', 'Opens the part-time-income example.'],
+    'fat-fire-calculator': ['/fat-fire-calculator', 'Fat FIRE calculator', 'Opens the $180,000 spending example.'],
+    'social-security-early-retirement-calculator': ['/social-security-early-retirement-calculator', 'Social Security early retirement calculator', 'Estimates zero years and the claim-age percentage. Not an SSA benefit.']
 };
 
 function card(id) {
@@ -34,6 +37,22 @@ function card(id) {
 
 function facts(pairs) {
     return `<dl class="plan-facts">${pairs.map(([dt, dd]) => `<div><dt>${dt}</dt><dd>${dd}</dd></div>`).join('')}</dl>`;
+}
+
+const SPENDING_ROWS = [40000, 50000, 60000, 70000, 80000, 100000, 120000];
+
+function savingsNeeded(spending, rate) {
+    return Math.round(spending / rate);
+}
+
+function savingsNeededTable(ctx) {
+    const rows = SPENDING_ROWS.map(spending => `<tr><td>${ctx.money(spending)}</td><td>${ctx.money(savingsNeeded(spending, 0.04))}</td><td>${ctx.money(savingsNeeded(spending, 0.035))}</td></tr>`).join('');
+    return `<table class="year-table"><thead><tr><th>Annual spending</th><th>Savings at 4%</th><th>Savings at 3.5%</th></tr></thead><tbody>${rows}</tbody></table>`;
+}
+
+function claimChartTable() {
+    const rows = CLAIM_AGES.map(age => `<tr><td>${age}</td><td>${changeLabel(age)}</td><td>${percentOfPia(age)}%</td></tr>`).join('');
+    return `<table class="year-table"><thead><tr><th>Claiming age</th><th>Change from full retirement age 67</th><th>Percent of PIA</th></tr></thead><tbody>${rows}</tbody></table>`;
 }
 
 function shufSave(ctx, s) {
@@ -126,20 +145,20 @@ export function buildPages(ctx) {
         file: 'guides/fat-fire.html',
         source: 'fat-fire',
         targetQuery: 'fat FIRE calculator',
-        title: 'Fat FIRE calculator: a high spending number — FIREcalc',
-        description: 'Fat FIRE is the same withdrawal test at a high budget. This example uses $4.5 million and $180,000 a year on the 1975–2024 sample.',
+        title: 'Fat FIRE: a high spending number — FIREcalc',
+        description: 'Fat FIRE is the same withdrawal test at a high budget. This example uses $4.5 million and $180,000 a year on the 1975–2024 sample. The fat FIRE calculator opens it.',
         crumb: 'Fat FIRE',
         eyebrow: 'High budget',
         h1: 'Fat FIRE: does a high budget change the test?',
         lede: `Fat FIRE is a large annual spending number, so the portfolio has to be large too. $180,000 is 4% of $4,500,000. The percentage test is the same one a lean plan uses. On a 40-year horizon, ${histRet(fatR)} Shuffled years, seed ${ctx.SEED}: ${shufRet(fatRs)}`,
         primary: ctx.link('retirement', 'fatRet'),
         links: [
+            { href: '/fat-fire-calculator', label: 'Fat FIRE calculator' },
             { href: ctx.link('retirement', 'fatRet'), label: 'Open the $180,000 example' },
-            { href: ctx.link('retirement', 'fatRetShuf'), label: 'Same plan, shuffled years' },
             { href: ctx.link('accumulation', 'fatSave'), label: 'Years to reach $4.5 million', ghost: true }
         ],
         hint: 'Age 51 on the withdrawal link is the age this savings example’s median path arrives. The success count does not use Social Security, so the age field is a label for the 40-year span.',
-        related: ['lean-fire', 'fire-number', 'safe-withdrawal-rate', 'four-percent-rule'],
+        related: ['fat-fire-calculator', 'lean-fire', 'fire-number', 'safe-withdrawal-rate'],
         faqs: [
             { q: 'Is fat FIRE a different formula?', a: 'No. It is a higher spending number divided by the withdrawal rate you want to test. Four percent of $4.5 million is $180,000. Four percent of $800,000 is $32,000. The engine treats them the same way.' },
             { q: 'Why can a high budget still show a high success count?', a: 'Because the portfolio is scaled to the spending. A 4% withdrawal on a large balance is still 4%. What changes is whether you can save the larger balance, and whether taxes make the draw bigger than 4%.' },
@@ -154,7 +173,7 @@ export function buildPages(ctx) {
             <p>${shufSave(ctx, fatS)} ${histSave(fatH)} Most of this sketch is the balance that is already there. The contribution still matters, and so does which years the path draws.</p>
             <h2>Spending $180,000 for 40 years</h2>
             <p>The withdrawal link starts at age ${51}, with the $4,500,000 already in hand, and runs 40 years. Stocks 60%, Treasuries 40%, tax 0%, Social Security off, spending raised with inflation. ${sampleNote(fatR.n).replace('A retirement of this length', 'A 40-year retirement')} ${histRet(fatR)} ${shufRet(fatRs)} The earliest shuffled failure lasted ${fatRs.earliest} years. Eleven historical windows that all begin in 1975–1985 are not the late-1960s retirements in the published 4% studies. The <a href="/guides/four-percent-rule">4% rule page</a> says the same thing about the smaller textbook case.</p>
-            <p class="callout">A fat plan is fragile in the savings phase if the income that funds the $140,000 gap stops. It is fragile in retirement if spending rises above the figure you typed, or if taxes turn a 4% draw into something larger. Change one field on the open calculator and read the new count. This is an illustration, not advice.</p>
+            <p class="callout">A fat plan is fragile in the savings phase if the income that funds the $140,000 gap stops. It is fragile in retirement if spending rises above the figure you typed, or if taxes turn a 4% draw into something larger. The <a href="/fat-fire-calculator">fat FIRE calculator</a> opens this example. Change one field and read the new count. This is an illustration, not advice.</p>
             <h2>Questions people ask next</h2>`
     });
 
@@ -264,12 +283,12 @@ export function buildPages(ctx) {
         path: '/guides/retire-at-45',
         file: 'guides/retire-at-45.html',
         source: 'retire-at-45',
-        targetQuery: 'how much do I need to retire at 45',
-        title: 'How much do I need to retire at 45? — FIREcalc',
-        description: 'Retiring at 45 on $70,000 a year is a $1.75 million sketch at 4%, then a 45-year withdrawal test on 1975–2024 returns.',
+        targetQuery: 'how much money do I need to retire at 45',
+        title: 'How much money do I need to retire at 45? — FIREcalc',
+        description: 'How much money you should have saved by 45 is annual spending divided by the withdrawal rate you will test. At 4%, $70,000 a year is $1.75 million. At 3.5% it is $2 million.',
         crumb: 'Retire at 45',
         eyebrow: 'Age 45',
-        h1: 'How much do I need to retire at 45?',
+        h1: 'How much money do I need to retire at 45?',
         lede: `For $70,000 a year, 25 times spending is $1,750,000. A retirement from 45 to 90 is 45 years. This table has ${r45.n} complete windows of that length. ${histRet(r45)} Shuffled years on the same inputs: ${shufRet(r45sh)}`,
         primary: ctx.link('retirement', 'r45Ret'),
         links: [
@@ -277,23 +296,29 @@ export function buildPages(ctx) {
             { href: ctx.link('retirement', 'r45Ret'), label: 'Test $1.75 million for 45 years' },
             { href: ctx.link('retirement', 'r45RetShuf'), label: 'Shuffled years', ghost: true }
         ],
-        hint: 'The savings example starts at age 34. Its median path reaches $1.75 million at the birthday this page is about. The withdrawal links assume you already have the portfolio.',
-        related: ['retire-at-40', 'retire-at-50', 'fire-number', 'sequence-of-returns'],
+        hint: 'The savings example starts at age 34. Its median path reaches $1.75 million at the birthday this page is about. The withdrawal links assume you already have the portfolio. The table is 4% and 3.5% arithmetic, not a success rate.',
+        related: ['fire-number-calculator', 'retire-at-50', 'fire-number', 'safe-withdrawal-rate'],
         faqs: [
+            { q: 'How much money do I need to retire at 45?', a: `Divide annual spending by the withdrawal rate you will test. At 4%, that is 25 times spending. At 3.5%, divide spending by 0.035 and round to the nearest dollar. For $70,000 a year, those portfolios are ${ctx.money(savingsNeeded(70000, 0.04))} and ${ctx.money(savingsNeeded(70000, 0.035))}.` },
+            { q: 'How much money should I have saved by 45?', a: `The same multiple, for the spending you actually need. The table on this page lists ${ctx.money(40000)} through ${ctx.money(120000)} a year at 4% and at 3.5%. A multiple is the savings the rate implies. It is not a success rate.` },
             { q: 'How many historical windows is 45 years?', a: `${r45.n} complete windows, 1975–2019 through 1980–2024. That is the whole sample. It is not a full-history study of every US retirement.` },
             { q: 'Does the example savings rate hit 45?', a: `On seed ${ctx.SEED}, the median path takes ${r45s.median} years, age ${r45s.ageMedian}. The faster 10% are there by ${r45s.p10} years. The slower 10% take at least ${r45s.p90} years.` },
             { q: 'Is $1.75 million enough if I spend more than $70,000?', a: 'No. The portfolio is 25 times $70,000. Higher spending is a higher withdrawal rate, or a higher goal. Change the spending field and read the new count.' },
-            { q: 'What should I open first, savings or retirement?', a: 'Savings, if you do not have the portfolio yet. Retirement, if you do. A balance that reaches the goal can still run out later. Both links are on this page.' }
+            { q: 'What should I open first, savings or retirement?', a: 'Savings, if you do not have the portfolio yet. Retirement, if you do. A balance that reaches the goal can still run out later. The FIRE number calculator opens one portfolio. The buttons on this page open the age-45 example.' }
         ],
         body: `
-            <p>Forty-five is a common early-retirement target because it is far enough from a traditional career to matter, and the saving years from a mid-30s start are still a decade rather than two. The dollars are still spending times a multiple, and the multiple is only as good as the horizon you test.</p>
+            <p>Forty-five is a common early-retirement target because it is far enough from a traditional career to matter, and the saving years from a mid-30s start are still a decade rather than two. The dollars are still spending divided by a withdrawal rate, and the rate is only as good as the horizon you test.</p>
+            <h2>How much money, by annual spending</h2>
+            <p>Savings at 4% are annual spending × 25, which is spending ÷ 0.04. Savings at 3.5% are spending ÷ 0.035, rounded to the nearest dollar. For $70,000 a year, that is ${ctx.money(savingsNeeded(70000, 0.04))} at 4% and ${ctx.money(savingsNeeded(70000, 0.035))} at 3.5%. These are the portfolios the rates imply. They are not success rates, and they are not advice.</p>
+            ${savingsNeededTable(ctx)}
+            <p>Open the <a href="/fire-number-calculator">FIRE number calculator</a> to test one row, or use the buttons above for the $70,000 example. The <a href="/guides/safe-withdrawal-rate">withdrawal-rate guide</a> compares 4%, 3.5%, 3.25%, and 3% on one $1 million portfolio.</p>
             <h2>Eleven years of saving, on this example</h2>
             <p>Age 34, $280,000 invested, $140,000 of income, $70,000 of spending. The contribution is $70,000 a year. Real raises are 1%. Stocks are 75%. The goal is $1,750,000 in today’s dollars.</p>
             ${facts([['Age now', '34'], ['Invested', ctx.money(280000)], ['Saved each year', ctx.money(70000)], ['Goal', ctx.money(1750000)], ['Stocks', '75%'], ['Median age', String(r45s.ageMedian)]])}
             <p>${shufSave(ctx, r45s)} The median lands on age 45. The slower 10% land at age ${r45s.ageP90} or later, which is not 45. ${histSave(r45h)} Plan closer to the slower figure if missing the birthday would break the plan.</p>
             <h2>Then 45 years of withdrawals</h2>
             <p>Age 45, the $1,750,000 in hand, $70,000 of spending, 70% stocks, 0% tax, inflation adjustments on, Social Security off. ${histRet(r45)} ${shufRet(r45sh)} Six surviving windows from the late 1970s and 1980 are a real result of this file. They are a poor stand-in for a retirement that starts in a crash this table does not contain. The <a href="/guides/sequence-of-returns">sequence of returns</a> page shows how much the ending balance moves even when every window survives.</p>
-            <p class="callout">If you want the same spending with a lower rate, divide $70,000 by 0.035. That portfolio is $2,000,000. This page does not run that larger balance. The <a href="/guides/safe-withdrawal-rate">withdrawal-rate guide</a> compares the rates on $1 million so the only change is the spending.</p>
+            <p class="callout">The 3.5% portfolio for the same $70,000 is ${ctx.money(savingsNeeded(70000, 0.035))}. This page’s withdrawal buttons test the 4% portfolio, $1,750,000. The <a href="/fire-number-calculator">FIRE number calculator</a> is where you change the spending and open that portfolio.</p>
             <h2>Questions people ask next</h2>`
     });
 
@@ -309,12 +334,12 @@ export function buildPages(ctx) {
         path: '/guides/retire-at-50',
         file: 'guides/retire-at-50.html',
         source: 'retire-at-50',
-        targetQuery: 'how much do I need to retire at 50',
-        title: 'How much do I need to retire at 50? — FIREcalc',
-        description: 'Retiring at 50 on $80,000 a year is a $2 million sketch at 4%, with a 40-year horizon. See the shuffled paths and the historical windows.',
+        targetQuery: 'how much money needed to retire at 50',
+        title: 'How much money do I need to retire at 50? — FIREcalc',
+        description: 'How much retirement savings you need at 50 depends on spending. At 4%, $80,000 a year is $2 million. At 3.5%, spending ÷ 0.035 is $2,285,714. Then test the 40-year horizon.',
         crumb: 'Retire at 50',
         eyebrow: 'Age 50',
-        h1: 'How much do I need to retire at 50?',
+        h1: 'How much money do I need to retire at 50?',
         lede: `For $80,000 a year, a 4% sketch is $2,000,000. From 50 to 90 is 40 years, and this table has ${r50.n} complete 40-year windows. ${histRet(r50)} ${shufRet(r50sh)} Spending $70,000 instead, a 3.5% draw on the same portfolio, kept a balance on ${r5035.successes} of ${r5035.n.toLocaleString('en-US')} shuffled paths.`,
         primary: ctx.link('retirement', 'r50Ret'),
         links: [
@@ -322,16 +347,22 @@ export function buildPages(ctx) {
             { href: ctx.link('retirement', 'r50Ret'), label: 'Test the 40-year retirement' },
             { href: ctx.link('retirement', 'r50Ret35'), label: 'Spend $70,000 instead', ghost: true }
         ],
-        hint: 'The savings example is age 40 with $520,000 already invested. The median path reaches the goal at 50. The $70,000 button keeps the portfolio and lowers spending.',
-        related: ['retire-at-45', 'retire-at-40', 'safe-withdrawal-rate', 'market-crash-at-retirement'],
+        hint: 'The savings example is age 40 with $520,000 already invested. The median path reaches the goal at 50. The $70,000 button keeps the portfolio and lowers spending. The table is 4% and 3.5% arithmetic, not a success rate.',
+        related: ['fire-number-calculator', 'retire-at-45', 'safe-withdrawal-rate', 'social-security-early-retirement'],
         faqs: [
+            { q: 'How much money is needed to retire at 50?', a: `Divide annual spending by the withdrawal rate you will test. At 4%, savings are 25 times spending. At 3.5%, divide spending by 0.035 and round to the nearest dollar. For $80,000 a year, that is ${ctx.money(savingsNeeded(80000, 0.04))} at 4% and ${ctx.money(savingsNeeded(80000, 0.035))} at 3.5%.` },
+            { q: 'How much retirement savings should I have at 50?', a: `Whatever multiple matches the spending you need and the rate you will test. The table lists ${ctx.money(40000)} through ${ctx.money(120000)} a year. The $2 million example on this page is the 4% row for $80,000, then a 40-year withdrawal test. A multiple is not a success rate.` },
             { q: 'How is retiring at 50 different from retiring at 65 in this tool?', a: `The horizon. A 30-year retirement has 21 complete windows here. A 40-year retirement has ${r50.n}. The extra decade is the part a standard 4% write-up does not cover.` },
             { q: 'Does this savings example make it by 50?', a: `On seed ${ctx.SEED}, the median path takes ${r50s.median} years, age ${r50s.ageMedian}. The faster 10% are there by ${r50s.p10} years. The slower 10% take at least ${r50s.p90} years.` },
             { q: 'What does spending $70,000 change?', a: `It is 3.5% of $2 million instead of 4%. On the shuffled paths, the count moves from ${r50sh.successes} of ${r50sh.n.toLocaleString('en-US')} to ${r5035.successes} of ${r5035.n.toLocaleString('en-US')}.` },
-            { q: 'Should I turn Social Security on?', a: 'If you want the success count to include a benefit, yes, and then say so when you quote the result. This page leaves it off. Someone retiring at 50 still has a long gap before a claim at 67.' }
+            { q: 'Should I turn Social Security on?', a: 'If you want the success count to include a benefit, yes, and then say so when you quote the result. This page leaves it off. Someone retiring at 50 still has a long gap before a claim at 67. The Social Security guide shows how zero years and claiming age change the benefit.' }
         ],
         body: `
-            <p>Age 50 is often the first birthday where a household both has a large portfolio and still faces a retirement longer than the 30-year studies. The calculator can hold that horizon. It cannot invent earnings history, a pension, or a health premium. Those have to be inside the numbers you type, or left off on purpose.</p>
+            <p>Age 50 is often the first birthday where a household both has a large portfolio and still faces a retirement longer than the 30-year studies. How much money you need is still annual spending divided by the withdrawal rate you will test. The calculator can hold a 40-year horizon. It cannot invent earnings history, a pension, or a health premium. Those have to be inside the numbers you type, or left off on purpose.</p>
+            <h2>How much money, by annual spending</h2>
+            <p>Savings at 4% are annual spending × 25, which is spending ÷ 0.04. Savings at 3.5% are spending ÷ 0.035, rounded to the nearest dollar. For $80,000 a year, that is ${ctx.money(savingsNeeded(80000, 0.04))} at 4% and ${ctx.money(savingsNeeded(80000, 0.035))} at 3.5%. These figures are the portfolios the rates imply. They are not success rates, and they are not advice.</p>
+            ${savingsNeededTable(ctx)}
+            <p>The buttons above test the $80,000, $2 million row. The <a href="/fire-number-calculator">FIRE number calculator</a> opens a different spending example so you can replace it with a row from the table. The <a href="/guides/retire-at-45">retire-at-45 guide</a> uses the same arithmetic.</p>
             <h2>From 40 to the $2 million goal</h2>
             <p>Age 40, $520,000 invested, $150,000 of income, $80,000 of spending. The gap is $70,000 a year. Real raises are 1%. Stocks are 70%. The goal is $2,000,000 in today’s dollars, 25× spending.</p>
             <p>${shufSave(ctx, r50s)} The median age is 50. The slower 10% are 53 or older. ${histSave(r50h)}</p>
@@ -605,37 +636,51 @@ export function buildPages(ctx) {
         path: '/guides/social-security-early-retirement',
         file: 'guides/social-security-early-retirement.html',
         source: 'social-security-early-retirement',
-        targetQuery: 'Social Security and early retirement',
-        title: 'Social Security and early retirement — FIREcalc',
-        description: 'Early retirement spends years with no Social Security check. Compare claiming at 62, 67, and 70 on one $900,000 example. The benefit stays off until you turn it on.',
+        targetQuery: 'how to calculate social security benefits if you retire early',
+        title: 'How to calculate Social Security benefits if you retire early — FIREcalc',
+        description: 'How to calculate Social Security if you retire early: 35 highest years, zeros for years you do not work, the PIA, then 70% at 62 and 124% at 70 when full retirement age is 67.',
         crumb: 'Social Security',
         eyebrow: 'Claiming age',
-        h1: 'Social Security and early retirement',
-        lede: `Retiring at 55 means twelve years before a claim at 67, and the portfolio pays the whole bill until then. On this example the benefit is an input of $2,000 a month at full retirement age, not a computed benefit. With Social Security off, ${shufRet(ssOff)} Claiming at 62, 67, and 70 landed on ${ss62.successes}, ${ss67.successes}, and ${ss70.successes} of 1,000 shuffled paths. They are close to each other, and all three are well above the run with the benefit off.`,
+        h1: 'How to calculate Social Security benefits if you retire early',
+        lede: `Social Security uses your 35 highest years of earnings. A year you do not work is a zero in that average. The primary insurance amount is the benefit at full retirement age. For a full retirement age of 67, claiming at 62 pays 70% of that amount, a 30% reduction, and waiting until 70 pays 124%, from delayed credits of 8% a year. The <a href="/social-security-early-retirement-calculator">early-retirement calculator</a> estimates those two effects in your browser. It is not an SSA benefit.`,
         primary: ctx.link('retirement', 'ss67'),
         links: [
-            { href: ctx.link('retirement', 'ss67'), label: 'Open a claim at 67' },
-            { href: ctx.link('retirement', 'ss62'), label: 'Claim at 62' },
+            { href: '/social-security-early-retirement-calculator', label: 'Estimate zero years and claim age' },
+            { href: ctx.link('retirement', 'ss62'), label: 'Claim at 62 in the retirement calculator' },
             { href: ctx.link('retirement', 'ss70'), label: 'Claim at 70', ghost: true }
         ],
-        hint: 'The $2,000 is what you would type as the full-retirement-age benefit. The tool multiplies by 0.70 at 62 and by 1.24 at 70. It does not compute a primary insurance amount, and it does not apply the earnings test.',
-        related: ['retire-at-50', 'retire-at-40', 'retiring-early-with-kids', 'four-percent-rule'],
+        hint: 'The chart is the retired worker’s benefit when full retirement age is 67, which is the age for someone born in 1960 or later. It is not a spouse’s benefit. FIREcalc does not compute a primary insurance amount from your earnings.',
+        related: ['social-security-early-retirement-calculator', 'retire-at-50', 'retire-at-45', 'four-percent-rule'],
         faqs: [
-            { q: 'Are 62, 67, and 70 very different on this plan?', a: `Not on the survival count. Shuffled paths: ${ss62.successes} of 1,000 at 62, ${ss67.successes} of 1,000 at 67, and ${ss70.successes} of 1,000 at 70. Off, the count is ${ssOff.successes} of 1,000. A different portfolio could separate the claiming ages more.` },
+            { q: 'How do you calculate Social Security benefits if you retire early?', a: 'Use the 35 highest years of indexed earnings. Each missing year counts as zero. Divide that total by 420 months to get average indexed monthly earnings. SSA then applies the 90%, 32%, and 15% bend-point formula for the year you turn 62. That result is the primary insurance amount, the benefit at full retirement age. For full retirement age 67, multiply by 70% to claim at 62, by 100% to claim at 67, or by 124% to claim at 70.' },
+            { q: 'What is the Social Security early retirement penalty at 62?', a: 'For a full retirement age of 67, the benefit at 62 is 70% of the primary insurance amount. That is a 30% reduction. The reduction is 5/9 of 1% for each of the first 36 months before full retirement age, then 5/12 of 1% for each month after that. Age 62 is 60 months early: 20% plus 10%.' },
             { q: 'Where do 70%, 100%, and 124% come from?', a: 'The Social Security Administration’s early-claim reduction and delayed retirement credits, for a full retirement age of 67. Claiming at 62 is a 30% reduction. Each year of delay after full retirement age adds 8%, up to age 70, which is 124%. FIREcalc uses those three factors and does not model months in between.' },
-            { q: 'Does the check start at retirement?', a: 'No. The model pays nothing until the claiming age. From 55 to 62 this example has no Social Security income at all, even on the age-62 button.' },
+            { q: 'What do zero-earning years do if you stop working early?', a: 'If you have fewer than 35 years of earnings, the missing years are zeros in the average. Stopping work does not erase wages you already had. It stops new years from replacing those zeros. The bend-point formula is progressive, so the benefit usually falls by less than the average falls. This page does not turn the average into a dollar primary insurance amount, because the bend points change with the year you turn 62.' },
+            { q: 'Are 62, 67, and 70 very different on this plan?', a: `Not on the survival count. Shuffled paths: ${ss62.successes} of 1,000 at 62, ${ss67.successes} of 1,000 at 67, and ${ss70.successes} of 1,000 at 70. Off, the count is ${ssOff.successes} of 1,000. A different portfolio could separate the claiming ages more.` },
+            { q: 'Does the check start at retirement?', a: 'No. The model pays nothing until the claiming age. From 55 to 62 this example has no Social Security income at all, even on the age-62 button. The earliest retired-worker claiming age is 62.' },
             { q: 'Is the cost-of-living adjustment the real Social Security COLA?', a: 'No. Once the benefit has started, this tool raises it with the CPI rate on that year’s market row. That is not the Social Security Administration’s COLA formula.' }
         ],
         body: `
-            <p>An early retirement and a Social Security claim are different dates. The portfolio covers every year before the claim, and a smaller or larger check afterward depending on the age you pick. The calculator will not estimate your benefit from earnings. You type the monthly amount at full retirement age. If you leave the box off, the success count is the portfolio alone, which is what the other guides on this site do unless they say otherwise.</p>
-            <h2>The factors this tool actually uses</h2>
-            <p>For someone whose full retirement age is 67, the <a href="https://www.ssa.gov/benefits/retirement/planner/agereduction.html">Social Security Administration’s age-reduction table</a> shows a benefit at 62 of 70% of the full amount. Delayed retirement credits for people born in 1943 or later are 8% a year, and the <a href="https://www.ssa.gov/benefits/retirement/planner/1960-delay.html">age-70 table for a full retirement age of 67</a> shows 124%. FIREcalc stores 0.70, 1.00, and 1.24. A typed $2,000 at full retirement age becomes ${ctx.money(b62)} a month at 62, ${ctx.money(b67)} at 67, and ${ctx.money(b70)} at 70. Annual figures: ${ctx.money(b62 * 12)}, ${ctx.money(b67 * 12)}, and ${ctx.money(b70 * 12)}.</p>
-            <h2>One plan, four switches</h2>
-            <p>Age 55, $900,000, spending $52,000, 55% stocks, tax 0%, horizon 35 years (to age 90). The benefit field is $2,000, used only when the box is on.</p>
+            <p>An early retirement and a Social Security claim are different dates. Stopping work can put zero years into the 35-year average. Claiming age then reduces or increases the primary insurance amount. FIREcalc will not estimate your benefit from a wage history. You type the monthly amount at full retirement age. The steps below are the Social Security Administration’s rules for a retired worker whose full retirement age is 67.</p>
+            <h2>How the benefit is calculated</h2>
+            <ol>
+                <li><strong>Start with 35 years.</strong> SSA indexes covered earnings and keeps the 35 highest years. The <a href="https://www.ssa.gov/oact/cola/piaformula.html">primary insurance amount formula</a> is built on that average.</li>
+                <li><strong>Missing years are zeros.</strong> Fewer than 35 years of earnings means each missing year enters the total as zero. Retiring early adds those zeros unless you already have 35 higher years on the record.</li>
+                <li><strong>Divide by 420.</strong> Add the 35 years and divide by 420 months (35 × 12). That is average indexed monthly earnings, the AIME.</li>
+                <li><strong>Turn the AIME into a primary insurance amount.</strong> The PIA is the benefit at full retirement age, before an early-claim reduction or a delayed credit. SSA takes 90% of the AIME up to the first bend point, 32% between the bend points, and 15% above the second. The bend points depend on the year you turn 62. This page does not store a bend-point table.</li>
+                <li><strong>Apply the age you claim.</strong> For full retirement age 67, age 62 pays 70% of the PIA. Age 67 pays 100%. Age 70 pays 124%. Delayed credits are 8% a year from full retirement age through 70, and they stop at 70.</li>
+            </ol>
+            <h2>Early retirement reduction and delayed-credit chart</h2>
+            <p>This is the retired worker’s percentage of the primary insurance amount when full retirement age is 67. SSA publishes these whole-year figures: 70.0% at 62, 86.7% at 65, 93.3% at 66, and 124.0% at 70. The early-claim reduction is the penalty for starting before full retirement age. Delayed credits are an increase, not a penalty. A spouse’s benefit uses a different table. People born before 1960 have an earlier full retirement age, and this chart does not apply to them.</p>
+            ${claimChartTable()}
+            <p>The reduction for the first 36 months before full retirement age is 5/9 of 1% per month. Each month beyond 36 is 5/12 of 1%. Age 62 is 60 months early, which is 20% plus 10%, a 30% reduction. Sources: the <a href="https://www.ssa.gov/benefits/retirement/planner/1960.html">age-62 chart for people born in 1960 or later</a> and the <a href="https://www.ssa.gov/benefits/retirement/planner/1960-delay.html">delayed-credit chart</a>, which states that age 70 pays 124%. If you claim before full retirement age and keep working, the earnings test can withhold benefits. The dollar limits change every year. This page does not apply them.</p>
+            <h2>What FIREcalc does with a benefit you type</h2>
+            <p>For someone whose full retirement age is 67, the retirement calculator stores 0.70 at 62, 0.75 at 63, 0.80 at 64, 0.8667 at 65, 0.9333 at 66, 1.00 at 67, then 1.08, 1.16, and 1.24. Those 65 and 66 factors are the statutory fractions. SSA’s chart rounds them to 86.7% and 93.3%. A typed $2,000 at full retirement age becomes ${ctx.money(b62)} a month at 62, ${ctx.money(b67)} at 67, and ${ctx.money(b70)} at 70. Annual figures: ${ctx.money(b62 * 12)}, ${ctx.money(b67 * 12)}, and ${ctx.money(b70 * 12)}.</p>
+            <p>Age 55, $900,000, spending $52,000, 55% stocks, tax 0%, horizon 35 years (to age 90). The benefit field is $2,000, used only when the box is on. With Social Security off, ${shufRet(ssOff)} Claiming at 62, 67, and 70 landed on ${ss62.successes}, ${ss67.successes}, and ${ss70.successes} of 1,000 shuffled paths.</p>
             ${facts([['Off', `${ssOff.successes} of 1,000`], ['Claim at 62', `${ss62.successes} of 1,000`], ['Claim at 67', `${ss67.successes} of 1,000`], ['Claim at 70', `${ss70.successes} of 1,000`], ['Historical, off', `${ssH.successes} of ${ssH.n}`], ['Monthly at 62', ctx.money(b62)]])}
-            <p>${shufRet(ssOff)} That is the gap with no benefit at all. ${histRet(ssH)} The historical file is ${ssH.n} complete 35-year windows, and they all survived even with the benefit off, which is another reason not to quote this sample as a full history.</p>
-            <p>Turning the benefit on moved the shuffled count into the mid-900s at all three claiming ages. On this particular portfolio the three ages did not separate by much: 62 was ${ss62.successes} of 1,000, 67 was ${ss67.successes} of 1,000, and 70 was ${ss70.successes} of 1,000. Waiting until 70 pays a larger check and leaves the portfolio alone for eight more years than a claim at 62. On these paths, that trade was close. It is not a finding that one claiming age is right. The earnings test, spousal benefits, and taxation of benefits are not in the model. Social Security taxability in detailed tax mode uses married-filing-jointly thresholds even if you pick single.</p>
-            <p class="callout">Type your own full-retirement-age estimate. The $2,000 figure is an example input, not an average benefit. SSA’s planner is the place to estimate the check. This page only shows what the calculator does with a number you give it.</p>
+            <p>${histRet(ssH)} The historical file is ${ssH.n} complete 35-year windows, and they all survived even with the benefit off, which is another reason not to quote this sample as a full history.</p>
+            <p>On this particular portfolio the three ages did not separate by much: 62 was ${ss62.successes} of 1,000, 67 was ${ss67.successes} of 1,000, and 70 was ${ss70.successes} of 1,000. Waiting until 70 pays a larger check and leaves the portfolio alone for eight more years than a claim at 62. On these paths, that trade was close. It is not a finding that one claiming age is right. The earnings test, spousal benefits, and taxation of benefits are not in the model. Social Security taxability in detailed tax mode uses married-filing-jointly thresholds even if you pick single.</p>
+            <p class="callout">The $2,000 figure is an example input, not an average benefit. The <a href="/social-security-early-retirement-calculator">calculator on this site</a> estimates zero years and the claiming-age percentage. It is an estimate, not an SSA calculation. SSA’s own planner is the place to estimate the check.</p>
             <h2>Questions people ask next</h2>`
     });
 
@@ -838,8 +883,104 @@ export function buildPages(ctx) {
             <h2>Questions people ask next</h2>`
     });
 
+    const ssAgeOptions = CLAIM_AGES.map(age => `<option value="${age}"${age === 62 ? ' selected' : ''}>${age}</option>`).join('');
+    add({
+        id: 'social-security-early-retirement-calculator',
+        kind: 'landing',
+        path: '/social-security-early-retirement-calculator',
+        file: 'social-security-early-retirement-calculator.html',
+        source: 'social-security-early-retirement-calculator',
+        scriptSrc: '/ss-estimator.js?v=1',
+        targetQuery: 'social security calculator early retirement',
+        title: 'Social Security early retirement calculator — FIREcalc',
+        description: 'Estimate how zero-earning years and claiming age change a Social Security benefit if you retire early. Runs in your browser. An estimate, not an SSA calculation.',
+        crumb: 'Social Security calculator',
+        eyebrow: 'Calculator',
+        h1: 'Social Security early retirement calculator',
+        lede: `This estimates two effects of retiring early. Zero years lower the 35-year average of earnings. Claiming age then sets the check at 70% of the primary insurance amount at 62, 100% at 67, and 124% at 70, when full retirement age is 67. It is an estimate, not a Social Security Administration calculation. A typed $2,000 at full retirement age is ${ctx.money(b62)} a month at 62 on the retirement calculator.`,
+        primary: ctx.link('retirement', 'ss62'),
+        links: [
+            { href: ctx.link('retirement', 'ss62'), label: 'Open a claim at 62' },
+            { href: ctx.link('retirement', 'ss67'), label: 'Open a claim at 67' },
+            { href: '/guides/social-security-early-retirement', label: 'Read the calculation steps', ghost: true }
+        ],
+        hint: 'The form does not call a server. It does not wage-index earnings, apply bend points, or apply the earnings test. The buttons open the retirement calculator, which multiplies a full-retirement-age amount by the claiming-age factor and still does not compute a benefit from wages.',
+        related: ['social-security-early-retirement', 'retire-at-50', 'retire-at-45', 'fire-number-calculator'],
+        faqs: [
+            { q: 'Is this an official Social Security calculation?', a: 'No. It is an estimate of two rules: zeros in the 35-year average, and the claiming-age percentage for a full retirement age of 67. It does not wage-index your earnings, apply bend points, or contact the Social Security Administration.' },
+            { q: 'What does a zero year change here?', a: 'If you enter fewer than 35 years, each missing year is a zero. The average is the years you entered divided by 35, when every working year uses the same wage. SSA’s benefit usually falls by less than that, because the 90%, 32%, and 15% formula is progressive.' },
+            { q: 'Why is age 62 equal to 70%?', a: 'For full retirement age 67, age 62 is 60 months early. The first 36 months reduce the benefit by 5/9 of 1% each, and the next 24 months by 5/12 of 1% each. That is a 30% reduction, so the benefit is 70% of the primary insurance amount.' },
+            { q: 'Does the retirement calculator apply the zero years?', a: 'No. You type a monthly amount at full retirement age, and it applies 0.70 at 62 and 1.24 at 70. Put a figure from your Social Security statement in that box. Do not also shrink it for zeros if the statement already assumed you would stop working.' }
+        ],
+        body: `
+            <p>Full retirement age 67 is the age for someone born in 1960 or later. The percentages below are that case only. The wage you type is one number for every working year, in the dollars you type. It is a stand-in for indexed earnings, not an SSA average. The monthly amount is your own full-retirement-age estimate. The form does not derive it from the wage.</p>
+            <form id="ss-estimate" class="ss-estimate" action="#ss-result" onsubmit="return false">
+                <h2>Your years, your full-retirement-age amount, and a claiming age</h2>
+                <div class="field-grid">
+                    <div class="field">
+                        <div class="field-label"><label for="ss-years">Years of covered earnings when you stop</label></div>
+                        <div class="input-wrap" data-suffix="yrs"><input id="ss-years" type="number" min="0" max="50" value="25" inputmode="numeric"></div>
+                    </div>
+                    <div class="field">
+                        <div class="field-label"><label for="ss-wage">Same annual earnings in each of those years</label></div>
+                        <div class="input-wrap" data-prefix="$"><input id="ss-wage" type="text" inputmode="decimal" value="70,000" autocomplete="off"></div>
+                    </div>
+                </div>
+                <div class="field-grid">
+                    <div class="field">
+                        <div class="field-label"><label for="ss-pia">Monthly benefit at full retirement age</label></div>
+                        <div class="input-wrap" data-prefix="$"><input id="ss-pia" type="text" inputmode="decimal" value="2,000" autocomplete="off"></div>
+                    </div>
+                    <div class="field">
+                        <div class="field-label"><label for="ss-age">Claiming age</label></div>
+                        <div class="select-wrap"><select id="ss-age">${ssAgeOptions}</select></div>
+                    </div>
+                </div>
+                <p class="field-note">Estimate, not SSA. Nothing on this form is sent to a server. The default $2,000 is an example input, the same one the guide uses. It is not an average benefit.</p>
+                <div id="ss-result" aria-live="polite"></div>
+                <p><a id="ss-open" class="btn btn-primary" href="${ctx.link('retirement', 'ss62')}">Use this full-retirement-age amount in the retirement calculator</a></p>
+            </form>
+            <p>The link keeps the guide’s example portfolio: age 55, $900,000, spending $52,000, and it turns Social Security on at the claiming age you picked. It passes the full-retirement-age amount you typed, because the retirement calculator applies the age factor itself. On that example with Social Security off, ${shufRet(ssOff)} With the $2,000 benefit claimed at 67, ${shufRet(ss67)}</p>
+            <p class="callout">The reduction chart, the 35-year steps, and the portfolio counts are on the <a href="/guides/social-security-early-retirement">Social Security guide</a>. This page does not replace <a href="https://www.ssa.gov/benefits/retirement/planner/1960.html">SSA’s claiming chart</a>.</p>
+            <h2>Questions people ask next</h2>`
+    });
+
+    add({
+        id: 'fat-fire-calculator',
+        kind: 'landing',
+        path: '/fat-fire-calculator',
+        file: 'fat-fire-calculator.html',
+        source: 'fat-fire-calculator',
+        targetQuery: 'fat fire calculator',
+        title: 'Fat FIRE calculator — FIREcalc',
+        description: 'Fat FIRE calculator for a high spending number. The example is $180,000 a year from a $4.5 million portfolio, a 4% withdrawal, on 1975–2024 returns.',
+        crumb: 'Fat FIRE calculator',
+        eyebrow: 'Calculator',
+        h1: 'Fat FIRE calculator',
+        lede: `Fat FIRE in this tool is a high spending number on the same withdrawal test a lean plan uses. $180,000 is 4% of $4,500,000. On a 40-year horizon, ${histRet(fatR)} ${shufRet(fatRs)}`,
+        primary: ctx.link('retirement', 'fatRet'),
+        links: [
+            { href: ctx.link('retirement', 'fatRet'), label: 'Open the $180,000 example' },
+            { href: ctx.link('retirement', 'fatRetShuf'), label: 'Same plan, shuffled years' },
+            { href: ctx.link('accumulation', 'fatSave'), label: 'Years to reach $4.5 million', ghost: true }
+        ],
+        hint: 'There is no fat switch. The portfolio is 25 times spending. Age 51 is the median age on the savings example, seed ' + ctx.SEED + '. Social Security is off.',
+        related: ['fat-fire', 'lean-fire-calculator', 'fire-number-calculator', 'safe-withdrawal-rate'],
+        faqs: [
+            { q: 'What is prefilled?', a: 'A $4,500,000 portfolio, $180,000 of spending, 60% stocks, 0% tax, a 40-year horizon, Social Security off. The savings button is a different step: age 42, $1,500,000 already invested, saving toward that portfolio.' },
+            { q: 'Is fat FIRE a different formula?', a: 'No. Four percent of $4.5 million is $180,000. Four percent of $800,000 is $32,000. The engine treats them the same way. What changes is whether you can save the larger balance.' },
+            { q: 'How often did the example survive?', a: `${histRet(fatR)} ${shufRet(fatRs)} Eleven historical windows that begin in 1975–1985 are not the late-1960s retirements in the published 4% studies.` },
+            { q: 'How long did the savings example take?', a: `On seed ${ctx.SEED}, the median path takes ${fatS.median} years. The faster 10% are there by ${fatS.p10} years. The slower 10% take at least ${fatS.p90} years.` }
+        ],
+        body: `
+            ${facts([['Portfolio', ctx.money(4500000)], ['Spending', ctx.money(180000)], ['Rate', '4%'], ['Horizon', '40 years'], ['Historical', `${fatR.successes} of ${fatR.n}`], ['Shuffled', `${fatRs.successes} of 1,000`]])}
+            <p>${shufSave(ctx, fatS)} That savings path is age 42, $1,500,000 invested, $320,000 of income, $180,000 of spending, 70% stocks, and a 1% real raise. ${histSave(fatH)} The <a href="/guides/fat-fire">fat FIRE guide</a> explains why a high budget does not change the percentage test. The <a href="/lean-fire-calculator">lean FIRE calculator</a> is the same engine at $32,000 of spending.</p>
+            <p class="callout">Open the button, then replace $180,000 with the spending you would actually have. A 4% draw that taxes gross up is no longer 4%. This is a sketch, not advice.</p>
+            <h2>Questions people ask next</h2>`
+    });
+
     const hubOrder = [
-        ['Calculators', 'These open the same engine with an example filled in. The math runs in your browser.', ['coast-fire-calculator', 'fire-number-calculator', 'lean-fire-calculator', 'barista-fire-calculator']],
+        ['Calculators', 'Preset links open the retirement and savings engine in your browser. The Social Security calculator estimates zero years and claiming age on this page. None of them run on a server.', ['coast-fire-calculator', 'fire-number-calculator', 'lean-fire-calculator', 'fat-fire-calculator', 'barista-fire-calculator', 'social-security-early-retirement-calculator']],
         ['When and how much', 'Savings years and the portfolio those years are aiming at.', ['when-can-i-retire', 'fire-number', 'retire-at-40', 'retire-at-45', 'retire-at-50', 'retire-on-one-million', 'lean-fire', 'fat-fire', 'coast-fire']],
         ['Withdrawals and bad years', 'Rates, sequences, and the named crashes inside 1975–2024.', ['four-percent-rule', 'safe-withdrawal-rate', 'sequence-of-returns', 'market-crash-at-retirement']],
         ['Family, work, and tax', 'Kids, part-time pay, Social Security, and the conversion ladder.', ['fire-calculator-for-families', 'retiring-early-with-kids', 'barista-fire', 'social-security-early-retirement', 'roth-conversion-ladder']]
@@ -868,7 +1009,7 @@ export function buildPages(ctx) {
         related: [],
         groups: hubOrder,
         faqs: [
-            { q: 'Do these pages calculate on a server?', a: 'No. A guide is static HTML. The button is a share link. The browser runs the plan.' },
+            { q: 'Do these pages calculate on a server?', a: 'No. A guide is static HTML. The Social Security early-retirement calculator estimates zero years and claiming age in your browser and does not call a server. The other calculator buttons are share links. The browser runs the plan.' },
             { q: 'Which page is the 4% rule?', a: 'The 4% rule guide tests a textbook 30-year case and the six stress packs. The safe withdrawal rate guide compares 4%, 3.5%, 3.25%, and 3% on one portfolio.' },
             { q: 'Where is Coast FIRE?', a: 'The Coast FIRE guide explains the zero-contribution check. The Coast FIRE calculator opens that example directly.' },
             { q: 'Is this financial advice?', a: 'No. FIREcalc is a planning sketch. The limits of the data set are on every page and in the methodology note.' }

@@ -2,6 +2,8 @@
 //   node scripts/render-pages.mjs
 // Cloudflare Pages serves the HTML this writes. It does not run this script.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { CARDS, buildPages } from '../content/pages.mjs';
 import { BLOG_POSTS } from '../content/blog.mjs';
 import {
@@ -258,7 +260,7 @@ function render(page) {
         ${relatedNav(page)}
         <footer class="hub-footer"><nav aria-label="Footer"><a href="/">Calculator</a><a href="/guides">Guides</a><a href="/blog">Blog</a><a href="/ai">Agent &amp; plugins</a><a href="/llms-full.txt">Methodology</a><a href="/privacy-policy.html">Privacy</a><a href="/unsubscribe">Unsubscribe</a></nav><p>FIREcalc is a planning sketch, not financial advice. Calculations run in your browser. A share link you choose to email is stored only if you opt in.</p></footer>
     </main>
-    <script defer src="/signup.js?v=1"></script>
+    <script defer src="/signup.js?v=1"></script>${page.scriptSrc ? `\n    <script defer src="${esc(page.scriptSrc)}"></script>` : ''}
 </body>
 </html>
 `;
@@ -303,6 +305,10 @@ for (const page of pages) {
     console.log(page.path, '->', page.file);
 }
 writeFileSync('sitemap.xml', sitemap);
+const root = dirname(fileURLToPath(import.meta.url));
+const estimateLib = readFileSync(join(root, '../content/ss-estimate.mjs'), 'utf8').replace(/^export /gm, '');
+const estimateUi = readFileSync(join(root, '../content/ss-estimator-ui.js'), 'utf8');
+writeFileSync(join(root, '../ss-estimator.js'), `${estimateLib}\n${estimateUi}`);
 console.log('wrote', pages.length, 'pages');
 
 const legacyExtras = {
