@@ -890,7 +890,7 @@ export function buildPages(ctx) {
         path: '/social-security-early-retirement-calculator',
         file: 'social-security-early-retirement-calculator.html',
         source: 'social-security-early-retirement-calculator',
-        scriptSrc: '/ss-estimator.js?v=1',
+        scriptSrc: '/ss-estimator.js?v=2',
         targetQuery: 'social security calculator early retirement',
         title: 'Social Security early retirement calculator — FIREcalc',
         description: 'Estimate how zero-earning years and claiming age change a Social Security benefit if you retire early. Runs in your browser. An estimate, not an SSA calculation.',

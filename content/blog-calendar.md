@@ -1,0 +1,25 @@
+# Blog calendar
+
+Updated weekly. Dates are the published date on the post. A target query is the search this post is written to answer. Ranks, where noted, are Search Console averages at the time the row was added, not a forecast.
+
+The guides stay the evergreen references. A planned post should not repeat a guide. The Roth ladder row in particular must not duplicate `guides/roth-conversion-ladder.html`.
+
+## Shipped
+
+| Date | Slug | Target query |
+| --- | --- | --- |
+| 2026-12-02 | social-security-early-retirement-penalty-chart | social security early retirement penalty chart |
+| 2026-11-30 | 401k-ira-hsa-contribution-limits-2027 | 401(k) IRA HSA contribution limits 2027 |
+| 2026-11-30 | how-much-to-retire-at-40-45-50-or-55 | how much to retire at 40, 45, 50, or 55 |
+| 2026-11-30 | year-end-fire-checklist | year-end FIRE checklist |
+| 2026-11-30 | is-the-4-percent-rule-safe-for-early-retirees | is the 4% rule safe for early retirees |
+| 2026-11-30 | fire-plan-for-a-family-of-four | FIRE plan for a family of four |
+
+## Planned
+
+| Date | Target query | Post |
+| --- | --- | --- |
+| 2026-12-09 | chubby fire calculator | Chubby FIRE number. Search Console rank about 20. |
+| 2026-12-16 | how much money should i have saved by 45 | Savings benchmarks by age. Search Console rank about 20. |
+| 2026-12-23 | ACA subsidy cliff early retirement 2027 | Early-retiree health insurance and MAGI. Timely for open enrollment. |
+| 2026-12-30 | roth conversion ladder strategy | First-year ladder walkthrough for 2027. Search Console rank about 9. Do not duplicate the Roth conversion ladder guide. Angle is the first year of a ladder in 2027, not a second copy of the five-year rules. |
