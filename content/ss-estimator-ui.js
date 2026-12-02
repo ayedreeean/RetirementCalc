@@ -57,11 +57,37 @@ function drawEstimate() {
     link.setAttribute('href', `${base.slice(0, q)}?${params.toString()}`);
 }
 
+function applyQueryPrefill() {
+    const params = new URLSearchParams(window.location.search);
+    const piaEl = document.getElementById('ss-pia');
+    const yearsEl = document.getElementById('ss-years');
+    const wageEl = document.getElementById('ss-wage');
+    const ageEl = document.getElementById('ss-age');
+    const pia = params.get('pia') || params.get('ssMonthlyBenefit');
+    const years = params.get('years');
+    const wage = params.get('wage');
+    const age = params.get('age') || params.get('ssClaimingAge');
+    if (pia && piaEl) {
+        const n = parseMoney(pia);
+        if (n > 0) piaEl.value = Math.round(n).toLocaleString('en-US');
+    }
+    if (years && yearsEl) {
+        const n = Number(years);
+        if (Number.isFinite(n)) yearsEl.value = String(Math.max(0, Math.min(50, Math.round(n))));
+    }
+    if (wage && wageEl) {
+        const n = parseMoney(wage);
+        if (n > 0) wageEl.value = Math.round(n).toLocaleString('en-US');
+    }
+    if (age && ageEl && claimFactor(Number(age)) != null) ageEl.value = String(Number(age));
+}
+
 function bootSsEstimate() {
     const form = document.getElementById('ss-estimate');
     const link = document.getElementById('ss-open');
     if (!form || !link) return;
     if (!link.getAttribute('data-base')) link.setAttribute('data-base', link.getAttribute('href'));
+    applyQueryPrefill();
     form.addEventListener('submit', (event) => {
         event.preventDefault();
         drawEstimate();

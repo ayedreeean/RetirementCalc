@@ -37,7 +37,7 @@ test('blog index, posts, feed, sitemap, and llms.txt stay in sync', () => {
     assert.match(index, /href="\/blog\/rss\.xml"/);
     assert.match(sitemap, /<loc>https:\/\/firecalc\.ai\/blog<\/loc>/);
     assert.match(llms, /https:\/\/firecalc\.ai\/blog\)/);
-    assert.equal(BLOG_POSTS.length >= 4 && BLOG_POSTS.length <= 5, true);
+    assert.equal(BLOG_POSTS.length >= 4 && BLOG_POSTS.length <= 6, true);
 
     const rss = read('blog/rss.xml');
     assert.match(rss, /<rss version="2\.0"/);
@@ -58,8 +58,8 @@ test('blog index, posts, feed, sitemap, and llms.txt stay in sync', () => {
         assert.match(html, /Published /);
         assert.match(html, /Updated /);
         assert.match(html, /"@type":"BlogPosting"/);
-        assert.match(html, /"datePublished":"2026-11-30"/);
-        assert.match(html, /"dateModified":"2026-11-30"/);
+        assert.match(html, new RegExp(`"datePublished":"${post.published}"`));
+        assert.match(html, new RegExp(`"dateModified":"${post.updated}"`));
         assert.match(html, /"@type":"BreadcrumbList"/);
         assert.match(html, /application\/rss\+xml/);
         assert.match(html, /href="\/blog">Blog<\/a>/);
@@ -117,4 +117,21 @@ test('blog index, posts, feed, sitemap, and llms.txt stay in sync', () => {
     assert.match(checklist, /publications\/p590a/);
     assert.match(checklist, /publications\/p550/);
     assert.match(checklist, /href="\/guides\/roth-conversion-ladder"/);
+
+    const penalty = read('blog/social-security-early-retirement-penalty-chart.html');
+    assert.match(penalty, /social security early retirement penalty chart/i);
+    assert.match(penalty, /\$25,560/);
+    assert.match(penalty, /\$67,920/);
+    assert.match(penalty, /\$2,400/);
+    assert.match(penalty, /\$1,680/);
+    assert.match(penalty, /32\.5%/);
+    assert.match(penalty, /agereduction\.html/);
+    assert.match(penalty, /earlyretire\.html/);
+    assert.match(penalty, /delayret\.html/);
+    assert.match(penalty, /whileworking\.html/);
+    assert.match(penalty, /oact\/cola\/rtea\.html/);
+    assert.match(penalty, /href="\/guides\/social-security-early-retirement"/);
+    assert.match(penalty, /href="\/social-security-early-retirement-calculator\?pia=2400&amp;years=35&amp;age=62"/);
+    assert.match(penalty, /ssMonthlyBenefit=2400/);
+    assert.match(penalty, /ssClaimingAge=62/);
 });

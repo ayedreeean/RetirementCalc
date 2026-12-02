@@ -148,6 +148,10 @@ function signup(page) {
         </form>`;
 }
 
+function latestBlogDate() {
+    return BLOG_POSTS.reduce((latest, post) => (post.updated > latest ? post.updated : latest), '2026-11-30');
+}
+
 function formatDate(iso) {
     const [year, month, day] = iso.split('-').map(Number);
     const names = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
@@ -290,11 +294,11 @@ for (const page of ordered) {
     const priority = page.kind === 'hub' ? '0.9' : page.kind === 'landing' ? '0.9' : '0.8';
     sitemap += `  <url>\n    <loc>https://firecalc.ai${page.path}</loc>\n    <lastmod>${DATE}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>${priority}</priority>\n  </url>\n`;
 }
-sitemap += `  <url>\n    <loc>https://firecalc.ai/blog</loc>\n    <lastmod>2026-11-30</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.8</priority>\n  </url>\n`;
+sitemap += `  <url>\n    <loc>https://firecalc.ai/blog</loc>\n    <lastmod>${latestBlogDate()}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.8</priority>\n  </url>\n`;
 for (const post of BLOG_POSTS) {
     sitemap += `  <url>\n    <loc>https://firecalc.ai/blog/${post.slug}</loc>\n    <lastmod>${post.updated}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.7</priority>\n  </url>\n`;
 }
-sitemap += `  <url>\n    <loc>https://firecalc.ai/blog/rss.xml</loc>\n    <lastmod>2026-11-30</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.3</priority>\n  </url>\n`;
+sitemap += `  <url>\n    <loc>https://firecalc.ai/blog/rss.xml</loc>\n    <lastmod>${latestBlogDate()}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.3</priority>\n  </url>\n`;
 sitemap += `</urlset>\n`;
 
 for (const page of pages) {
@@ -512,7 +516,7 @@ function writeBlog() {
     mkdirSync('blog', { recursive: true });
     const indexUrl = 'https://firecalc.ai/blog';
     const indexTitle = 'FIRE and early-retirement blog — FIREcalc';
-    const indexDescription = 'Dated posts on 2027 contribution limits, retiring at 40, 45, 50, or 55, the 4% rule, a year-end checklist, and a family of four. Each one opens the calculator.';
+    const indexDescription = 'Dated posts on the Social Security early retirement penalty chart, 2027 contribution limits, retiring at 40, 45, 50, or 55, the 4% rule, a year-end checklist, and a family of four. Each one opens the calculator.';
     const indexGraph = {
         '@context': 'https://schema.org',
         '@graph': [
@@ -552,7 +556,7 @@ function writeBlog() {
             <p class="eyebrow"><span class="eyebrow-dot"></span>Blog</p>
             <h1 class="display">FIRE and early-retirement blog</h1>
             <p class="byline">By <strong>FIREcalc</strong></p>
-            <p class="lede">The guides are the reference pages. These posts are dated: a limit the IRS has published, a checklist with a real deadline, or a question about the 4% rule. Each one links a calculator with an example filled in. Nothing here runs on a server, and none of it is advice.</p>
+            <p class="lede">The guides are the reference pages. These posts are dated: a Social Security chart, a limit the IRS has published, a checklist with a real deadline, or a question about the 4% rule. Each one links a calculator with an example filled in. Nothing here runs on a server, and none of it is advice.</p>
             <div class="hero-actions"><a class="btn btn-primary" href="/">Open a blank calculator</a><a class="btn btn-primary" href="/guides">Read the guides</a><a class="btn btn-ghost" href="/blog/rss.xml">RSS feed</a></div>
             <p class="hero-hint">The sample behind every calculator link is US large-cap stocks and 10-year Treasury total returns for 1975–2024. It does not include 1966 or 1973–74.</p>
         </div>
@@ -674,7 +678,7 @@ function writeBlog() {
     <link>https://firecalc.ai/blog</link>
     <description>Dated notes on contribution limits, withdrawal rates, and early-retirement checklists from FIREcalc.</description>
     <language>en-us</language>
-    <lastBuildDate>${rfc822('2026-11-30')}</lastBuildDate>
+    <lastBuildDate>${rfc822(latestBlogDate())}</lastBuildDate>
     <atom:link href="https://firecalc.ai/blog/rss.xml" rel="self" type="application/rss+xml"/>
 ${rssItems}
   </channel>

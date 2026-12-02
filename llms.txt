@@ -47,6 +47,7 @@ Static pages. They open a share link. The browser runs the plan. They are not a 
 Dated posts. Static HTML. Each one links to guides and opens a share link. They are not a compute API.
 
 - [Blog](https://firecalc.ai/blog): Dated notes next to the evergreen guides. [RSS](https://firecalc.ai/blog/rss.xml)
+- [Social Security Early Retirement Penalty Chart: What You Lose Claiming at 62–66 (2027)](https://firecalc.ai/blog/social-security-early-retirement-penalty-chart): The permanent reduction for claiming at 62–66, and the 2027 earnings test beside it.
 - [401(k), IRA, and HSA contribution limits for 2027](https://firecalc.ai/blog/401k-ira-hsa-contribution-limits-2027): The IRS figures for 2027, and what the annual room does not decide.
 - [How much do you need to retire at 40, 45, 50, or 55?](https://firecalc.ai/blog/how-much-to-retire-at-40-45-50-or-55): The 4% and 3.5% portfolios at several spending levels, with the arithmetic shown.
 - [Year-end FIRE checklist: Roth conversions, tax-loss harvesting, and maxing accounts](https://firecalc.ai/blog/year-end-fire-checklist): What has to happen in December, and what can wait for the tax deadline.
