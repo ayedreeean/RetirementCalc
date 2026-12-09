@@ -5,6 +5,78 @@
 
 export const BLOG_POSTS = [
     {
+        slug: 'chubby-fire-number-calculator',
+        title: 'Chubby FIRE Calculator: How Much You Need for a $100k–$150k Retirement — FIREcalc',
+        h1: 'Chubby FIRE Calculator: How Much You Need for a $100k–$150k Retirement',
+        description: 'A chubby FIRE calculator for $100,000–$150,000 of annual spending: the portfolio at 4% and at 3.5%, health coverage before Medicare, and the 2026 federal tax on one withdrawal.',
+        crumb: 'Chubby FIRE number',
+        eyebrow: 'Spending band',
+        published: '2026-12-09',
+        updated: '2026-12-09',
+        card: 'The $100,000–$150,000 band, the portfolio at 4% and 3.5%, and what an early retiree still has to type.',
+        lede: 'A chubby FIRE calculator is annual spending in a middle band, divided by the withdrawal rate you will test. On this page that band is $100,000 to $150,000 a year. The middle of the band, $125,000, is $3,125,000 at 4 percent and $3,571,429 at 3.5 percent. The label does not change the division. What changes at this spending level is how large the bills are that an early retiree can leave out: health coverage until Medicare, and tax on the withdrawal.',
+        hint: 'Both buttons spend $125,000, start at age 50, and run 40 years, to age 90. Stocks are 60 percent. Tax is 0 percent, so the draw equals the spending. Social Security is off. One portfolio is $3,125,000, which is $125,000 divided by 0.04. The other is $3,571,429, which is $125,000 divided by 0.035, rounded to the nearest dollar. This page does not print a success count for those links.',
+        links: [
+            {
+                label: 'Open $125,000 at 4%',
+                retirement: {
+                    retirementAge: 50,
+                    retirementSavings: 3125000,
+                    annualWithdrawal: 125000,
+                    stockAllocationPercent: 60,
+                    horizonYears: 40,
+                    returnMode: 'historical'
+                }
+            },
+            {
+                label: 'Same spending at 3.5%',
+                retirement: {
+                    retirementAge: 50,
+                    retirementSavings: 3571429,
+                    annualWithdrawal: 125000,
+                    stockAllocationPercent: 60,
+                    horizonYears: 40,
+                    returnMode: 'historical'
+                }
+            }
+        ],
+        related: ['lean-fire', 'fat-fire', 'safe-withdrawal-rate', 'fire-number'],
+        faqs: [
+            { q: 'What spending is chubby FIRE on this page?', a: '$100,000 to $150,000 a year. That band is this page’s range for the arithmetic. It is not an IRS category. The lean example on this site is $32,000. The fat example is $180,000. The worked row is $125,000.' },
+            { q: 'How do you get the portfolio?', a: 'Divide spending by the rate. $125,000 divided by 0.04 is $3,125,000. $125,000 divided by 0.035 is 3,571,428.571…, which rounds to $3,571,429. The table does the ends of the band the same way. A multiple is the start of a test.' },
+            { q: 'Do the buttons include a health premium or the 2026 tax?', a: 'No. They withdraw $125,000, tax at 0 percent, Social Security off. A premium the portfolio will pay, and tax the portfolio will pay, belong inside the spending you type. The $18,734 and $8,917.50 figures stay on this page. The buttons do not send them.' },
+            { q: 'Will FIREcalc apply the 10% additional tax before age 59½?', a: 'No. Publication 590-B says that 10 percent generally applies to the taxable part of a traditional IRA distribution before 59½, on top of income tax, unless an exception applies. If all $125,000 is included, 10 percent is $12,500. The engine will not add it.' }
+        ],
+        body: `
+            <p>A search for a chubby FIRE calculator is a search for the spending between a lean retirement and a fat one, and for the portfolio that spending requires. This page uses $100,000 to $150,000 a year. The <a href="/guides/lean-fire">lean FIRE guide</a> uses $32,000. The <a href="/guides/fat-fire">fat FIRE guide</a> uses $180,000, which is 4 percent of $4,500,000. Nothing in the tax code defines chubby. The calculator has no switch by that name. You type the dollars.</p>
+            <h2>Spending divided by the rate</h2>
+            <p>The portfolio is annual spending divided by the first-year rate you will test. At 4 percent, divide by 0.04. That is 25 times spending, because 1 divided by 0.04 is 25. At 3.5 percent, divide by 0.035 and round to the nearest dollar. One divided by 0.035 is 28.571428…, which is why this table does not multiply by a rounded 29. The 4 percent figure people cite is the inflation-adjusted withdrawal associated with William Bengen’s 1994 paper and the Trinity study (Cooley, Hubbard, and Walz, 1998), work about historical cohorts of roughly 30 years. The division below does not extend that work.</p>
+            <div class="guide-table-scroll"><table class="year-table"><thead><tr><th>Annual spending</th><th>4% portfolio (÷ 0.04)</th><th>3.5% portfolio (÷ 0.035)</th></tr></thead><tbody>
+            <tr><td>$100,000</td><td>$2,500,000</td><td>$2,857,143</td></tr>
+            <tr><td>$125,000</td><td>$3,125,000</td><td>$3,571,429</td></tr>
+            <tr><td>$150,000</td><td>$3,750,000</td><td>$4,285,714</td></tr>
+            </tbody></table></div>
+            <p>The 4 percent column is exact: $100,000, $125,000, and $150,000 divided by 0.04 are $2,500,000, $3,125,000, and $3,750,000. The 3.5 percent quotients are 2,857,142.857…, 3,571,428.571…, and 4,285,714.285…, which round to $2,857,143, $3,571,429, and $4,285,714. Each rounded portfolio is within a dollar of the exact quotient. Spending that is not one of these three rows gets its own division. $137,000 divided by 0.04 is $3,425,000.</p>
+            <h2>A worked $125,000 retirement at age 50</h2>
+            <p>$125,000 is the middle of the band. The buttons start at age 50, withdraw that amount, and run 40 years, to age 90. Ninety minus 50 is 40. Age 90 is the horizon used so that subtraction is visible. It is not a life expectancy printed from a mortality table. Stocks are 60 percent and the rest is 10-year Treasuries, the mix this site uses when it compares rates. Spending rises with inflation. Tax is 0 percent. Social Security is off. One button holds $3,125,000. The other holds $3,571,429 and still withdraws $125,000.</p>
+            <p>The return file is 1975 through 2024, fifty years. Complete historical windows of length H number 50 minus H plus 1, so a 40-year retirement has 11 windows, each starting in 1975 or later. This page does not say how many of the 11 finished with a balance, and it does not say how many shuffled paths would. Open a button to run the paths in the browser.</p>
+            <h2>Health coverage until Medicare</h2>
+            <p>At $100,000 to $150,000, a premium left out of the spending is large enough to move the portfolio. <a href="https://www.medicare.gov/basics/get-started-with-medicare">Medicare.gov</a> describes Medicare as health insurance for people 65 or older, with earlier eligibility for some people with a disability, End-Stage Renal Disease, or ALS. Most people first sign up in the months around that 65th birthday. From a retirement at 50 until age 65 is 15 years, because 65 minus 50 is 15. From 45 it is 20 years. From 55 it is 10. Those are birthday counts, not a premium and not the month coverage starts.</p>
+            <p><a href="https://www.healthcare.gov/retirees/">HealthCare.gov’s page for retirees</a> says that if you retire before 65 and lose a job-based plan, you can buy a Marketplace plan, including outside open enrollment when the loss of coverage opens a special enrollment period. The application is where you learn whether a premium tax credit applies. The credit depends on income and household size. <a href="https://www.healthcare.gov/medicare/changing-from-marketplace-to-medicare/">HealthCare.gov also says</a> you can use Marketplace coverage until Medicare begins and then cancel it, and that Marketplace savings stop once you are eligible for premium-free Part A, or once Part A or Medicare Advantage starts. This calculator will not price a plan, compute a credit, or drop the premium at 65.</p>
+            <p>Type a premium you have a quote for, inside the annual spending, for as long as the portfolio pays it. Leaving a 15-year premium inside all 40 years overstates the Medicare years. Leaving it out understates the first 15. The engine has one spending field. This page does not supply the premium. If the $100,000 to $150,000 already includes it, do not add it a second time.</p>
+            <h2>Tax on a $125,000 withdrawal in 2026</h2>
+            <p>Tax at 0 percent is what keeps $125,000 equal to 4 percent of $3,125,000. On the rounded 3.5 percent portfolio the rate is off by less than a dollar of portfolio. If the portfolio also pays the tax, the withdrawal is larger than the spending. The dollars below are federal income tax for 2026 from <a href="https://www.irs.gov/irb/2025-45_IRB">Revenue Procedure 2025-32</a> (Internal Revenue Bulletin 2025-45), for a household with no other income, no credits, no state tax, and no net investment income tax.</p>
+            <p>A single filer takes $125,000 from a traditional IRA with no basis, so the whole distribution is included in gross income. Section 4.14 sets that filer’s standard deduction at $16,100. Taxable income is $108,900. Table 3 taxes income over $105,700, and not over $201,775, at $17,966 plus 24 percent of the excess over $105,700. The excess is $3,200. Twenty-four percent of $3,200 is $768. The tax is $18,734. Paid from the distribution, $106,266 remains.</p>
+            <p>A married couple filing jointly uses the $32,200 standard deduction. Taxable income on the same $125,000 is $92,800. Table 1 taxes income over $24,800, and not over $100,800, at $2,480 plus 12 percent of the excess over $24,800. The excess is $68,000. Twelve percent is $8,160. The tax is $10,640, which is $8,094 less than the single filer’s $18,734. Use the table for the return you file.</p>
+            <p><a href="https://www.irs.gov/publications/p590b">Publication 590-B</a> says a 10 percent additional tax generally applies to a traditional IRA withdrawal before age 59½, on the part included in gross income, on top of regular income tax. The publication lists exceptions and their conditions. This illustration uses none. Ten percent of $125,000 is $12,500. Added to $18,734, the two taxes are $31,234, and $93,766 remains. Age 50 is before 59½. After 59½ the publication says that additional tax does not apply. It also says required distributions wait until 73. This page does not compute one.</p>
+            <p>To have $125,000 left after the income tax alone, with no 10 percent additional tax, the single filer’s distribution has to be $149,650, still inside Table 3’s 24 percent band. Taxable income is $149,650 minus $16,100, or $133,550. That is $27,850 over $105,700. Twenty-four percent of $27,850 is $6,684. Add $17,966 and the tax is $24,650. Subtract from $149,650 and $125,000 remains. $149,650 divided by 0.04 is $3,741,250, the 4 percent portfolio for that gross withdrawal. The button stays at $125,000 and $3,125,000. Change both fields only if the gross withdrawal is the one you mean to test.</p>
+            <p>A long-term gain in a taxable account uses section 4.03 instead of Table 3. The same single filer, with $125,000 of long-term gain and no other income, still has $108,900 of taxable income after the $16,100 deduction. The maximum zero-rate amount for all other individuals is $49,450, and the maximum 15 percent amount is $545,500. Of the $108,900, $49,450 is at the zero rate and $59,450 is above it, still under $545,500. Fifteen percent of $59,450 is $8,917.50. For the joint filers, taxable income is $92,800 and the joint zero-rate amount is $98,900, so $92,800 of long-term gain is taxed at $0 in this illustration. The account changes the tax. Simple mode in the calculator is a flat rate you type. The buttons leave that rate at 0.</p>
+            <h2>What a bad sequence does to this band</h2>
+            <p>Four percent of $3,125,000 is the same rate as 4 percent of a smaller portfolio. A down year sells more dollars because the portfolio is larger. The percentage withdrawn is the rate you already picked. The early years matter because shares sold then are not there for a recovery, and 40 years is a longer test than the roughly 30-year studies behind the 4 percent rule. The <a href="/guides/safe-withdrawal-rate">safe withdrawal rate guide</a> is where this site compares 4, 3.5, 3.25, and 3 percent and prints survival counts. The <a href="/blog/is-the-4-percent-rule-safe-for-early-retirees">4 percent rule post</a> is why those 30-year studies do not settle a retirement that starts at 50. This page does not copy the counts and does not add one.</p>
+            <p>The band changes the rate only when the spending you divided was missing a bill the portfolio will pay. $18,734 divided by $3,125,000 is 0.00599488, just under 0.6 percent of the 4 percent portfolio, before any premium. Put the tax and the premium into the spending, divide again, and open the calculator.</p>
+            <p class="callout">Portfolios on this page are spending divided by 0.04 or 0.035. The 2026 tax figures are Revenue Procedure 2025-32. The 10 percent additional tax is Publication 590-B. Medicare at 65, and Marketplace coverage before it, are Medicare.gov and HealthCare.gov. No premium is invented here. The buttons are an illustration, not advice.</p>`
+    },
+    {
         slug: 'social-security-early-retirement-penalty-chart',
         title: 'Social Security Early Retirement Penalty Chart: What You Lose Claiming at 62–66 (2027) — FIREcalc',
         h1: 'Social Security Early Retirement Penalty Chart: What You Lose Claiming at 62–66 (2027)',

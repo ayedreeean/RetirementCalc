@@ -8,6 +8,7 @@ The guides stay the evergreen references. A planned post should not repeat a gui
 
 | Date | Slug | Target query |
 | --- | --- | --- |
+| 2026-12-09 | chubby-fire-number-calculator | chubby fire calculator |
 | 2026-12-02 | social-security-early-retirement-penalty-chart | social security early retirement penalty chart |
 | 2026-11-30 | 401k-ira-hsa-contribution-limits-2027 | 401(k) IRA HSA contribution limits 2027 |
 | 2026-11-30 | how-much-to-retire-at-40-45-50-or-55 | how much to retire at 40, 45, 50, or 55 |
@@ -19,7 +20,7 @@ The guides stay the evergreen references. A planned post should not repeat a gui
 
 | Date | Target query | Post |
 | --- | --- | --- |
-| 2026-12-09 | chubby fire calculator | Chubby FIRE number. Search Console rank about 20. |
 | 2026-12-16 | how much money should i have saved by 45 | Savings benchmarks by age. Search Console rank about 20. |
 | 2026-12-23 | ACA subsidy cliff early retirement 2027 | Early-retiree health insurance and MAGI. Timely for open enrollment. |
 | 2026-12-30 | roth conversion ladder strategy | First-year ladder walkthrough for 2027. Search Console rank about 9. Do not duplicate the Roth conversion ladder guide. Angle is the first year of a ladder in 2027, not a second copy of the five-year rules. |
+| 2027-01-06 | barista fire calculator | Part-time income needed by age, and the health-insurance bridge. Search Console rank about 32 on /guides/barista-fire. Do not duplicate the barista FIRE guide. |
