@@ -10,7 +10,7 @@ The guides stay the evergreen references. A planned post should not repeat a gui
 | --- | --- | --- |
 | 2026-12-09 | chubby-fire-number-calculator | chubby fire calculator |
 | 2026-12-02 | social-security-early-retirement-penalty-chart | social security early retirement penalty chart |
-| 2026-11-30 | 401k-ira-hsa-contribution-limits-2027 | 401(k) IRA HSA contribution limits 2027 |
+| 2026-11-30 | 401k-ira-hsa-contribution-limits-2027 | 401(k) IRA HSA FSA contribution limits 2027 |
 | 2026-11-30 | how-much-to-retire-at-40-45-50-or-55 | how much to retire at 40, 45, 50, or 55 |
 | 2026-11-30 | year-end-fire-checklist | year-end FIRE checklist |
 | 2026-11-30 | is-the-4-percent-rule-safe-for-early-retirees | is the 4% rule safe for early retirees |
