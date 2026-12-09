@@ -37,7 +37,7 @@ test('blog index, posts, feed, sitemap, and llms.txt stay in sync', () => {
     assert.match(index, /href="\/blog\/rss\.xml"/);
     assert.match(sitemap, /<loc>https:\/\/firecalc\.ai\/blog<\/loc>/);
     assert.match(llms, /https:\/\/firecalc\.ai\/blog\)/);
-    assert.equal(BLOG_POSTS.length >= 4 && BLOG_POSTS.length <= 6, true);
+    assert.equal(BLOG_POSTS.length >= 4 && BLOG_POSTS.length <= 7, true);
 
     const rss = read('blog/rss.xml');
     assert.match(rss, /<rss version="2\.0"/);
@@ -117,6 +117,39 @@ test('blog index, posts, feed, sitemap, and llms.txt stay in sync', () => {
     assert.match(checklist, /publications\/p590a/);
     assert.match(checklist, /publications\/p550/);
     assert.match(checklist, /href="\/guides\/roth-conversion-ladder"/);
+
+    const chubby = read('blog/chubby-fire-number-calculator.html');
+    assert.match(chubby, /chubby FIRE calculator/i);
+    assert.match(chubby, /Chubby FIRE Calculator: How Much You Need for a \$100k–\$150k Retirement/);
+    assert.match(chubby, /\$3,125,000/);
+    assert.match(chubby, /\$3,571,429/);
+    assert.match(chubby, /\$2,500,000/);
+    assert.match(chubby, /\$3,750,000/);
+    assert.match(chubby, /\$2,857,143/);
+    assert.match(chubby, /\$4,285,714/);
+    assert.match(chubby, /\$18,734/);
+    assert.match(chubby, /\$16,100/);
+    assert.match(chubby, /\$32,200/);
+    assert.match(chubby, /\$10,640/);
+    assert.match(chubby, /\$12,500/);
+    assert.match(chubby, /\$149,650/);
+    assert.match(chubby, /\$3,741,250/);
+    assert.match(chubby, /\$8,917\.50/);
+    assert.match(chubby, /0\.00599488/);
+    assert.match(chubby, /medicare\.gov\/basics\/get-started-with-medicare/);
+    assert.match(chubby, /healthcare\.gov\/retirees/);
+    assert.match(chubby, /healthcare\.gov\/medicare\/changing-from-marketplace-to-medicare/);
+    assert.match(chubby, /irs\.gov\/irb\/2025-45_IRB/);
+    assert.match(chubby, /publications\/p590b/);
+    assert.match(chubby, /retirementAge=50/);
+    assert.match(chubby, /retirementSavings=3125000/);
+    assert.match(chubby, /retirementSavings=3571429/);
+    assert.match(chubby, /annualWithdrawal=125000/);
+    assert.match(chubby, /href="\/guides\/lean-fire"/);
+    assert.match(chubby, /href="\/guides\/fat-fire"/);
+    assert.match(chubby, /href="\/guides\/safe-withdrawal-rate"/);
+    assert.match(chubby, /href="\/blog\/is-the-4-percent-rule-safe-for-early-retirees"/);
+    assert.doesNotMatch(chubby, /of 1,000/);
 
     const penalty = read('blog/social-security-early-retirement-penalty-chart.html');
     assert.match(penalty, /social security early retirement penalty chart/i);
