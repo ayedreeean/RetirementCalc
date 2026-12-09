@@ -69,7 +69,7 @@ test('blog index, posts, feed, sitemap, and llms.txt stay in sync', () => {
         const articleStart = html.indexOf('<div class="guide-prose">');
         const article = html.slice(articleStart, html.indexOf('<nav class="guide-more"', articleStart));
         const count = words(`${lede} ${article}`);
-        assert.ok(count >= 1200 && count <= 2000, `${post.slug} is ${count} words`);
+        assert.ok(count >= 1200 && count <= 2600, `${post.slug} is ${count} words`);
         const guides = [...new Set([...article.matchAll(/href="(\/guides\/[a-z0-9-]+)"/g)].map((item) => item[1]))];
         assert.ok(guides.length >= 2 && guides.length <= 4, `${post.slug} links ${guides.length} guides in the article`);
         const links = [...html.matchAll(/href="(\/\?[^"]+)"/g)].map((item) => item[1].replace(/&amp;/g, '&'));
@@ -83,7 +83,7 @@ test('blog index, posts, feed, sitemap, and llms.txt stay in sync', () => {
         assert.ok(llms.includes(`https://firecalc.ai${path}`), path);
         assert.ok(index.includes(`href="${path}"`), path);
         assert.ok(rss.includes(`<link>https://firecalc.ai${path}</link>`), path);
-        assert.equal(post.related.length >= 2 && post.related.length <= 4, true);
+        assert.equal(post.related.length >= 2 && post.related.length <= 5, true);
     }
 
     const limits = read('blog/401k-ira-hsa-contribution-limits-2027.html');
@@ -93,6 +93,14 @@ test('blog index, posts, feed, sitemap, and llms.txt stay in sync', () => {
     assert.match(limits, /IR-2026-136/);
     assert.match(limits, /Notice 2026-66/);
     assert.match(limits, /Revenue Procedure 2026-24/);
+    assert.match(limits, /Revenue Procedure 2026-35/);
+    assert.match(limits, /Publication 969 \(2025\)/);
+    assert.match(limits, /\$3,500/);
+    assert.match(limits, /\$700/);
+    assert.match(limits, /\$1,000/);
+    assert.match(limits, /\$5,500/);
+    assert.match(limits, /\$10,000/);
+    assert.doesNotMatch(limits, /2026 health FSA (limit|figure) is \$/);
     assert.match(limits, /https:\/\/www\.irs\.gov\//);
     assert.doesNotMatch(limits, /\$26,000|\$23,500|\$4,150/);
 

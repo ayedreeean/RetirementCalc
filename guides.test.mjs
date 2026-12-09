@@ -203,6 +203,7 @@ const NEW_PAGES = [
     ['guides/social-security-early-retirement.html', '/guides/social-security-early-retirement', 'social-security-early-retirement'],
     ['guides/market-crash-at-retirement.html', '/guides/market-crash-at-retirement', 'market-crash-at-retirement'],
     ['coast-fire-calculator.html', '/coast-fire-calculator', 'coast-fire-calculator'],
+    ['early-retirement-calculator.html', '/early-retirement-calculator', 'early-retirement-calculator'],
     ['fire-number-calculator.html', '/fire-number-calculator', 'fire-number-calculator'],
     ['lean-fire-calculator.html', '/lean-fire-calculator', 'lean-fire-calculator'],
     ['barista-fire-calculator.html', '/barista-fire-calculator', 'barista-fire-calculator'],
@@ -323,6 +324,21 @@ test('new guides and calculator pages are static HTML with real engine numbers',
     const coastSave = runSavings(PLANS.coast);
     assert.match(coast, new RegExp(`the median path takes ${coastSave.median} years`));
     assert.match(coast, /does not solve for/);
+    assert.match(coast, /<h1 class="display">Coast FIRE calculator<\/h1>/);
+    assert.match(coast, /\$75,525/);
+    assert.match(coast, /\$108,665/);
+    assert.match(coast, /\$155,512/);
+    assert.match(coast, /\$219,314/);
+
+    const early = read('early-retirement-calculator.html');
+    assert.match(early, /<title>Early retirement calculator — FIREcalc<\/title>/);
+    assert.match(early, /<link rel="canonical" href="https:\/\/firecalc\.ai\/early-retirement-calculator">/);
+    assert.match(early, /<h1 class="display">Early retirement calculator<\/h1>/);
+    assert.doesNotMatch(early, /fetch\(|\/api\/compute/);
+
+    const ssCalc = read('social-security-early-retirement-calculator.html');
+    assert.match(ssCalc, /<h1 class="display">How to calculate Social Security benefits if you retire early<\/h1>/);
+    assert.match(ssCalc, /<title>How to calculate Social Security benefits if you retire early — FIREcalc<\/title>/);
 
     const ssGuide = read('guides/social-security-early-retirement.html');
     assert.match(ssGuide, /70\.0%/);
@@ -336,6 +352,8 @@ test('new guides and calculator pages are static HTML with real engine numbers',
     assert.match(at50, /\$2,285,714/);
     assert.match(at50, /\$2,000,000/);
     assert.match(at50, /fire-number-calculator/);
+    assert.match(at50, /<h1 class="display">How much do I need to retire at 50\?<\/h1>/);
+    assert.match(at50, /How much should you have saved by 50\?/);
     const at45 = read('guides/retire-at-45.html');
     assert.match(at45, /\$1,750,000/);
     assert.match(at45, /\$2,000,000/);

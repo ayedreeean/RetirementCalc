@@ -24,7 +24,7 @@ Static pages. They open a share link. The browser runs the plan. They are not a 
 - [When can I retire?](https://firecalc.ai/guides/when-can-i-retire): Years to a savings goal in today’s purchasing power
 - [How long until $1 million?](https://firecalc.ai/guides/retire-on-one-million): The same savings question at $500,000, $1 million, and $2 million
 - [FIRE calculator for families](https://firecalc.ai/guides/fire-calculator-for-families): Household spending and optional spouse Social Security. No per-child module
-- [Coast FIRE](https://firecalc.ai/guides/coast-fire): Zero contributions. The model does not solve for a coast number
+- [Coast FIRE](https://firecalc.ai/guides/coast-fire): What it means to stop saving. The guide explains the zero-contribution setup. The [coast FIRE calculator](https://firecalc.ai/coast-fire-calculator) has the worked numbers
 - [Will the 4% rule work?](https://firecalc.ai/guides/four-percent-rule): Historical cycles inside 1975–2024, plus the named stress packs. Not a full-history Trinity study
 - [Guide index](https://firecalc.ai/guides): Every guide and calculator page. Static HTML. Each one opens a share link
 - [Lean FIRE](https://firecalc.ai/guides/lean-fire): A small spending number. Same engine. [Calculator](https://firecalc.ai/lean-fire-calculator)
@@ -32,15 +32,16 @@ Static pages. They open a share link. The browser runs the plan. They are not a 
 - [Barista FIRE](https://firecalc.ai/guides/barista-fire): Part-time income is “other income.” It stays nominal and can expire. [Calculator](https://firecalc.ai/barista-fire-calculator)
 - [Retire at 40](https://firecalc.ai/guides/retire-at-40): A 50-year retirement has one complete window in this table
 - [Retire at 45](https://firecalc.ai/guides/retire-at-45): How much money a spending level needs at 45, at 4% and at 3.5%, then a 45-year withdrawal test
-- [Retire at 50](https://firecalc.ai/guides/retire-at-50): How much money a spending level needs at 50, at 4% and at 3.5%. A 40-year retirement. Eleven complete windows
+- [Retire at 50](https://firecalc.ai/guides/retire-at-50): How much do I need to retire at 50, and how much should you have saved by 50, by annual spending at 4% and at 3.5%. A 40-year retirement. Eleven complete windows
 - [Sequence of returns](https://firecalc.ai/guides/sequence-of-returns): Same plan, different start year, different ending balance
 - [Roth conversion ladder](https://firecalc.ai/guides/roth-conversion-ladder): IRS five-year rules. The engine does not track accounts or the 10% additional tax
 - [Retiring early with kids](https://firecalc.ai/guides/retiring-early-with-kids): No 529 and no ACA premium. Both belong inside the spending number, or outside the portfolio
 - [Safe withdrawal rate](https://firecalc.ai/guides/safe-withdrawal-rate): 4%, 3.5%, 3.25%, and 3% on one portfolio. Not a full-history Trinity study
 - [FIRE number](https://firecalc.ai/guides/fire-number): Spending divided by the rate you will test. [Calculator](https://firecalc.ai/fire-number-calculator)
-- [Social Security if you retire early](https://firecalc.ai/guides/social-security-early-retirement): 35 highest years, zero years, and the claim-age chart for a full retirement age of 67. 62 is 70% of the primary insurance amount. 70 is 124%. [Calculator](https://firecalc.ai/social-security-early-retirement-calculator)
+- [Social Security if you retire early](https://firecalc.ai/guides/social-security-early-retirement): 35 highest years, zero years, and the claim-age chart for a full retirement age of 67. 62 is 70% of the primary insurance amount. 70 is 124%. [How to calculate the benefit](https://firecalc.ai/social-security-early-retirement-calculator)
 - [A crash in the first year](https://firecalc.ai/guides/market-crash-at-retirement): Named stress packs for 2000, 2008, and 2022. One path each
-- [Coast FIRE calculator](https://firecalc.ai/coast-fire-calculator): Zero contributions. The model does not solve for a coast number
+- [Coast FIRE calculator](https://firecalc.ai/coast-fire-calculator): Zero contributions. A worked table gives the smallest whole-dollar balance whose median shuffled path (seed 246813, 1,000 paths, 80% stocks) reaches $1,500,000 by age 65: $75,525 at 25, $108,665 at 30, $155,512 at 35, and $219,314 at 40. The buttons still time a balance. They do not search
+- [Early retirement calculator](https://firecalc.ai/early-retirement-calculator): Opens a retirement at 45, $70,000 of spending from $1,750,000. Same engine, in the browser. Not the Social Security benefit page
 
 ## Blog
 
@@ -49,7 +50,7 @@ Dated posts. Static HTML. Each one links to guides and opens a share link. They 
 - [Blog](https://firecalc.ai/blog): Dated notes next to the evergreen guides. [RSS](https://firecalc.ai/blog/rss.xml)
 - [Chubby FIRE Calculator: How Much You Need for a $100k–$150k Retirement](https://firecalc.ai/blog/chubby-fire-number-calculator): The $100,000–$150,000 band, the portfolio at 4% and 3.5%, and what an early retiree still has to type.
 - [Social Security Early Retirement Penalty Chart: What You Lose Claiming at 62–66 (2027)](https://firecalc.ai/blog/social-security-early-retirement-penalty-chart): The permanent reduction for claiming at 62–66, and the 2027 earnings test beside it.
-- [401(k), IRA, and HSA contribution limits for 2027](https://firecalc.ai/blog/401k-ira-hsa-contribution-limits-2027): The IRS figures for 2027, and what the annual room does not decide.
+- [2027 401(k), IRA, HSA and FSA limits](https://firecalc.ai/blog/401k-ira-hsa-contribution-limits-2027): IRS figures for 2027, including the Publication 969 age-55 HSA addition and the health FSA limit in Revenue Procedure 2026-35. No estimated limits.
 - [How much do you need to retire at 40, 45, 50, or 55?](https://firecalc.ai/blog/how-much-to-retire-at-40-45-50-or-55): The 4% and 3.5% portfolios at several spending levels, with the arithmetic shown.
 - [Year-end FIRE checklist: Roth conversions, tax-loss harvesting, and maxing accounts](https://firecalc.ai/blog/year-end-fire-checklist): What has to happen in December, and what can wait for the tax deadline.
 - [Is the 4% rule still safe for early retirees?](https://firecalc.ai/blog/is-the-4-percent-rule-safe-for-early-retirees): Why a 30-year rule does not automatically cover a 50-year retirement.
