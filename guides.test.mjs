@@ -5,7 +5,7 @@ import { engine } from './mcp/engine.mjs';
 import { CONSENT_TEXT, SOURCES, ALLOWED_RETURNS } from './functions/_lib/signup.js';
 import { PLANS, runSavings, runRetirement, swrPlan } from './content/scenarios.mjs';
 import { RULE_SIZES, RULE_RATES, SAVINGS_AMOUNTS, annualIncome, monthlyCents, formatMonthly, portfolioForRate, grossUpCents } from './content/rule-income.mjs';
-import { existsSync } from 'node:fs';
+import { existsSync, statSync } from 'node:fs';
 import { claimFactor, careerAverage } from './content/ss-estimate.mjs';
 
 const { FirecalcSim: Sim, FirecalcIO: IO, FirecalcPacks: Packs } = engine;
@@ -211,7 +211,7 @@ const NEW_PAGES = [
     ['barista-fire-calculator.html', '/barista-fire-calculator', 'barista-fire-calculator'],
     ['fat-fire-calculator.html', '/fat-fire-calculator', 'fat-fire-calculator'],
     ['chubby-fire-calculator.html', '/chubby-fire-calculator', 'chubby-fire-calculator'],
-    ['4-percent-rule/index.html', '/4-percent-rule', '4-percent-rule'],
+    ['4-percent-rule.html', '/4-percent-rule', '4-percent-rule'],
     ...RULE_SIZES.map((size) => [`4-percent-rule/${size.slug}.html`, `/4-percent-rule/${size.slug}`, `rule-${size.slug}`]),
     ['social-security-early-retirement-calculator.html', '/social-security-early-retirement-calculator', 'social-security-early-retirement-calculator']
 ];
@@ -376,7 +376,7 @@ function pageFile(path) {
     if (path === '/') return 'index.html';
     const clean = path.replace(/\/$/, '');
     const candidates = [clean.slice(1), clean.slice(1) + '.html', clean.slice(1) + '/index.html'];
-    return candidates.find((file) => existsSync(file)) || null;
+    return candidates.find((file) => existsSync(file) && statSync(file).isFile()) || null;
 }
 
 test('chubby FIRE and 4% income pages keep the arithmetic and internal links', () => {
@@ -400,7 +400,7 @@ test('chubby FIRE and 4% income pages keep the arithmetic and internal links', (
     assert.match(read('index.html'), /href="\/chubby-fire-calculator"/);
     assert.match(read('index.html'), /href="\/4-percent-rule"/);
 
-    const index = read('4-percent-rule/index.html');
+    const index = read('4-percent-rule.html');
     assert.match(index, /<link rel="canonical" href="https:\/\/firecalc\.ai\/4-percent-rule">/);
     assert.match(index, /id="rule-portfolio"/);
     assert.match(index, /125,000 times 0\.04 is \$5,000/);
@@ -455,7 +455,7 @@ test('chubby FIRE and 4% income pages keep the arithmetic and internal links', (
             assert.ok(pageFile(link), `${size.slug} missing ${link}`);
         }
     }
-    for (const file of ['chubby-fire-calculator.html', '4-percent-rule/index.html', 'guides/index.html']) {
+    for (const file of ['chubby-fire-calculator.html', '4-percent-rule.html', 'guides/index.html']) {
         const html = read(file);
         const links = [...html.matchAll(/href="(\/[^"?#:][^"]*)"/g)].map((item) => item[1].replace(/&amp;/g, '&').split('#')[0].split('?')[0]);
         for (const link of links) assert.ok(pageFile(link), `${file} missing ${link}`);
