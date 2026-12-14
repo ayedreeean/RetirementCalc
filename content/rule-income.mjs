@@ -240,7 +240,7 @@ export function buildRuleIndex(ctx) {
         id: '4-percent-rule-income',
         kind: 'landing',
         path: '/4-percent-rule',
-        file: '4-percent-rule/index.html',
+        file: '4-percent-rule.html',
         source: '4-percent-rule',
         targetQuery: '4% rule income',
         title: '4% rule income by portfolio size — FIREcalc',
