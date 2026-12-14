@@ -40,7 +40,7 @@ export const BLOG_POSTS = [
                 }
             }
         ],
-        related: ['lean-fire', 'fat-fire', 'safe-withdrawal-rate', 'fire-number'],
+        related: ['chubby-fire-calculator', 'lean-fire', 'fat-fire', 'safe-withdrawal-rate', 'fire-number'],
         faqs: [
             { q: 'What spending is chubby FIRE on this page?', a: '$100,000 to $150,000 a year. That band is this page’s range for the arithmetic. It is not an IRS category. The lean example on this site is $32,000. The fat example is $180,000. The worked row is $125,000.' },
             { q: 'How do you get the portfolio?', a: 'Divide spending by the rate. $125,000 divided by 0.04 is $3,125,000. $125,000 divided by 0.035 is 3,571,428.571…, which rounds to $3,571,429. The table does the ends of the band the same way. A multiple is the start of a test.' },
@@ -48,7 +48,7 @@ export const BLOG_POSTS = [
             { q: 'Will FIREcalc apply the 10% additional tax before age 59½?', a: 'No. Publication 590-B says that 10 percent generally applies to the taxable part of a traditional IRA distribution before 59½, on top of income tax, unless an exception applies. If all $125,000 is included, 10 percent is $12,500. The engine will not add it.' }
         ],
         body: `
-            <p>A search for a chubby FIRE calculator is a search for the spending between a lean retirement and a fat one, and for the portfolio that spending requires. This page uses $100,000 to $150,000 a year. The <a href="/guides/lean-fire">lean FIRE guide</a> uses $32,000. The <a href="/guides/fat-fire">fat FIRE guide</a> uses $180,000, which is 4 percent of $4,500,000. Nothing in the tax code defines chubby. The calculator has no switch by that name. You type the dollars.</p>
+            <p>A search for a chubby FIRE calculator is a search for the spending between a lean retirement and a fat one, and for the portfolio that spending requires. This page uses $100,000 to $150,000 a year. The <a href="/guides/lean-fire">lean FIRE guide</a> uses $32,000. The <a href="/guides/fat-fire">fat FIRE guide</a> uses $180,000, which is 4 percent of $4,500,000. Nothing in the tax code defines chubby. The calculator has no switch by that name. You type the dollars. The <a href="/chubby-fire-calculator">chubby FIRE calculator</a> opens the $125,000 example with the inputs filled in.</p>
             <h2>Spending divided by the rate</h2>
             <p>The portfolio is annual spending divided by the first-year rate you will test. At 4 percent, divide by 0.04. That is 25 times spending, because 1 divided by 0.04 is 25. At 3.5 percent, divide by 0.035 and round to the nearest dollar. One divided by 0.035 is 28.571428…, which is why this table does not multiply by a rounded 29. The 4 percent figure people cite is the inflation-adjusted withdrawal associated with William Bengen’s 1994 paper and the Trinity study (Cooley, Hubbard, and Walz, 1998), work about historical cohorts of roughly 30 years. The division below does not extend that work.</p>
             <div class="guide-table-scroll"><table class="year-table"><thead><tr><th>Annual spending</th><th>4% portfolio (÷ 0.04)</th><th>3.5% portfolio (÷ 0.035)</th></tr></thead><tbody>

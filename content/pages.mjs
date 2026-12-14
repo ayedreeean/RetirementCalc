@@ -3,6 +3,7 @@
 // The published HTML is what the site serves. This file does not run in the browser.
 import { changeLabel, percentOfPia, CLAIM_AGES } from './ss-estimate.mjs';
 import { runSavings } from './scenarios.mjs';
+import { portfolioForRate, ruleCards, buildRuleIndex, buildRulePages } from './rule-income.mjs';
 
 export const CARDS = {
     'when-can-i-retire': ['/guides/when-can-i-retire', 'When can I retire?', 'Years to a goal in today’s dollars.'],
@@ -29,8 +30,11 @@ export const CARDS = {
     'lean-fire-calculator': ['/lean-fire-calculator', 'Lean FIRE calculator', 'Opens the $32,000 spending example.'],
     'barista-fire-calculator': ['/barista-fire-calculator', 'Barista FIRE calculator', 'Opens the part-time-income example.'],
     'fat-fire-calculator': ['/fat-fire-calculator', 'Fat FIRE calculator', 'Opens the $180,000 spending example.'],
+    'chubby-fire-calculator': ['/chubby-fire-calculator', 'Chubby FIRE calculator', 'Opens the $125,000 spending example, between lean and fat.'],
     'social-security-early-retirement-calculator': ['/social-security-early-retirement-calculator', 'Social Security benefits if you retire early', 'Zero years and the claim-age percentage. Not an SSA benefit.']
 };
+
+Object.assign(CARDS, ruleCards());
 
 function card(id) {
     const [href, title, blurb] = CARDS[id];
@@ -941,7 +945,7 @@ export function buildPages(ctx) {
             { href: '/guides/lean-fire', label: 'Read the lean FIRE guide', ghost: true }
         ],
         hint: 'There is no lean switch. The $28,000 button is 3.5% of the same $800,000. Edit spending to your own budget after the page opens.',
-        related: ['lean-fire', 'fat-fire', 'barista-fire-calculator', 'safe-withdrawal-rate'],
+        related: ['lean-fire', 'chubby-fire-calculator', 'fat-fire', 'barista-fire-calculator', 'safe-withdrawal-rate'],
         faqs: [
             { q: 'What is prefilled?', a: 'Age 45, $800,000, $32,000 of spending, 70% stocks, 0% tax, 45-year horizon, Social Security off, historical cycles. The second button changes only the spending, to $28,000, and uses shuffled years.' },
             { q: 'How often did $28,000 survive the shuffle?', a: `${shufRet(lean35)} The $32,000 shuffle was ${leanRs.successes} of ${leanRs.n.toLocaleString('en-US')}.` },
@@ -950,7 +954,7 @@ export function buildPages(ctx) {
         ],
         body: `
             ${facts([['Portfolio', ctx.money(800000)], ['Spending', ctx.money(32000)], ['Lower spend', ctx.money(28000)], ['Horizon', '45 years'], ['Historical, $32k', `${leanR.successes} of ${leanR.n}`], ['Shuffled, $32k', `${leanRs.successes} of 1,000`]])}
-            <p>Six historical windows are a thin sample for a 45-year retirement. The shuffled count is the wider stress, and it is not a historical cohort. The <a href="/guides/lean-fire">guide</a> also times a savings path from age 33 toward the $800,000 goal. Fat FIRE is the same engine at a high budget, on the <a href="/guides/fat-fire">fat FIRE page</a>.</p>
+            <p>Six historical windows are a thin sample for a 45-year retirement. The shuffled count is the wider stress, and it is not a historical cohort. The <a href="/guides/lean-fire">guide</a> also times a savings path from age 33 toward the $800,000 goal. The <a href="/chubby-fire-calculator">chubby FIRE calculator</a> is the spending band above this one. Fat FIRE is the same engine at a high budget, on the <a href="/guides/fat-fire">fat FIRE page</a>.</p>
             <p class="callout">Keep the spending number honest. A lean plan that only works if you later spend more is a different plan. This is a sketch, not advice.</p>
             <h2>Questions people ask next</h2>`
     });
@@ -1071,7 +1075,7 @@ export function buildPages(ctx) {
             { href: ctx.link('accumulation', 'fatSave'), label: 'Years to reach $4.5 million', ghost: true }
         ],
         hint: 'There is no fat switch. The portfolio is 25 times spending. Age 51 is the median age on the savings example, seed ' + ctx.SEED + '. Social Security is off.',
-        related: ['fat-fire', 'lean-fire-calculator', 'fire-number-calculator', 'safe-withdrawal-rate'],
+        related: ['fat-fire', 'chubby-fire-calculator', 'lean-fire-calculator', 'fire-number-calculator', 'safe-withdrawal-rate'],
         faqs: [
             { q: 'What is prefilled?', a: 'A $4,500,000 portfolio, $180,000 of spending, 60% stocks, 0% tax, a 40-year horizon, Social Security off. The savings button is a different step: age 42, $1,500,000 already invested, saving toward that portfolio.' },
             { q: 'Is fat FIRE a different formula?', a: 'No. Four percent of $4.5 million is $180,000. Four percent of $800,000 is $32,000. The engine treats them the same way. What changes is whether you can save the larger balance.' },
@@ -1080,13 +1084,68 @@ export function buildPages(ctx) {
         ],
         body: `
             ${facts([['Portfolio', ctx.money(4500000)], ['Spending', ctx.money(180000)], ['Rate', '4%'], ['Horizon', '40 years'], ['Historical', `${fatR.successes} of ${fatR.n}`], ['Shuffled', `${fatRs.successes} of 1,000`]])}
-            <p>${shufSave(ctx, fatS)} That savings path is age 42, $1,500,000 invested, $320,000 of income, $180,000 of spending, 70% stocks, and a 1% real raise. ${histSave(fatH)} The <a href="/guides/fat-fire">fat FIRE guide</a> explains why a high budget does not change the percentage test. The <a href="/lean-fire-calculator">lean FIRE calculator</a> is the same engine at $32,000 of spending.</p>
+            <p>${shufSave(ctx, fatS)} That savings path is age 42, $1,500,000 invested, $320,000 of income, $180,000 of spending, 70% stocks, and a 1% real raise. ${histSave(fatH)} The <a href="/guides/fat-fire">fat FIRE guide</a> explains why a high budget does not change the percentage test. The <a href="/chubby-fire-calculator">chubby FIRE calculator</a> is the band below this budget. The <a href="/lean-fire-calculator">lean FIRE calculator</a> is the same engine at $32,000 of spending.</p>
             <p class="callout">Open the button, then replace $180,000 with the spending you would actually have. A 4% draw that taxes gross up is no longer 4%. This is a sketch, not advice.</p>
             <h2>Questions people ask next</h2>`
     });
 
+    const chubbyS = ctx.S('chubbySave');
+    const chubbyH = ctx.S('chubbySaveHist');
+    const chubbyR = ctx.R('chubbyRet');
+    const chubbyRs = ctx.R('chubbyRetShuf');
+    const chubbySpends = [80000, 100000, 125000, 150000];
+    const chubbyRates = [35, 40, 45];
+    const chubbyPortfolio = portfolioForRate(125000, 40);
+    const chubbyPortfolio35 = portfolioForRate(125000, 35);
+    if (chubbyPortfolio !== 3125000 || chubbyPortfolio35 !== 3571429) {
+        throw new Error('chubby FIRE portfolios drifted from the published $125,000 examples');
+    }
+    const chubbyRows = chubbySpends.map((spending) => {
+        const cells = chubbyRates.map((tenths) => `<td>${ctx.money(portfolioForRate(spending, tenths))}</td>`).join('');
+        return `<tr><td>${ctx.money(spending)}</td>${cells}</tr>`;
+    }).join('');
+
+    add({
+        id: 'chubby-fire-calculator',
+        kind: 'landing',
+        path: '/chubby-fire-calculator',
+        file: 'chubby-fire-calculator.html',
+        source: 'chubby-fire-calculator',
+        targetQuery: 'chubby FIRE calculator',
+        title: 'Chubby FIRE calculator — FIREcalc',
+        description: 'Chubby FIRE calculator for $80,000 to $150,000 of spending. The example is $125,000 a year from a $3,125,000 portfolio, a 4% withdrawal, on 1975–2024 returns.',
+        crumb: 'Chubby FIRE calculator',
+        eyebrow: 'Calculator',
+        h1: 'Chubby FIRE calculator',
+        lede: `Chubby FIRE in this tool is a spending number between the lean example and the fat example. The worked row is $125,000 a year, which is 4% of $3,125,000. On a 40-year horizon, ${histRet(chubbyR)} ${shufRet(chubbyRs)}`,
+        primary: ctx.link('retirement', 'chubbyRet'),
+        links: [
+            { href: ctx.link('retirement', 'chubbyRet'), label: 'Open the $125,000 example' },
+            { href: ctx.link('retirement', 'chubbyRet', { retirementSavings: chubbyPortfolio35 }), label: 'Same spending at 3.5%' },
+            { href: ctx.link('accumulation', 'chubbySave'), label: 'Years to reach $3,125,000', ghost: true }
+        ],
+        hint: 'There is no chubby switch. The 4% portfolio is 25 times $125,000. The 3.5% button keeps the spending and uses $3,571,429. Age 50 matches the chubby blog example. Social Security is off.',
+        related: ['fat-fire-calculator', 'lean-fire-calculator', 'fire-number-calculator', 'safe-withdrawal-rate'],
+        faqs: [
+            { q: 'What is prefilled?', a: 'A $3,125,000 portfolio, $125,000 of spending, age 50, 60% stocks, 0% tax, a 40-year horizon, Social Security off. The 3.5% button changes only the portfolio, to $3,571,429. The savings button is a different step: age 40, $600,000 already invested, saving toward $3,125,000.' },
+            { q: 'Is chubby FIRE a different formula?', a: 'No. Divide spending by the rate. $125,000 divided by 0.04 is $3,125,000. $125,000 divided by 0.035 is 3,571,428.571…, which rounds to $3,571,429. The lean example is $32,000. The fat example is $180,000. The engine treats the rates the same way.' },
+            { q: 'What spending is in the table?', a: '$80,000, $100,000, $125,000, and $150,000, each divided by 0.035, 0.04, and 0.045. At 4% those portfolios are $2,000,000, $2,500,000, $3,125,000, and $3,750,000. A 4.5% column is a smaller portfolio because the divisor is larger. It is not a claim that 4.5% survived the historical windows.' },
+            { q: 'How often did the $125,000 example survive?', a: `${histRet(chubbyR)} ${shufRet(chubbyRs)} The same 4% withdrawal, 60% stocks, 40-year horizon, and 0% tax is what the fat FIRE calculator runs at a higher spending number. Eleven historical windows that begin in 1975–1985 are not the late-1960s retirements in the published 4% studies.` }
+        ],
+        body: `
+            ${facts([['Portfolio', ctx.money(chubbyPortfolio)], ['Spending', ctx.money(125000)], ['Rate', '4%'], ['Horizon', '40 years'], ['Historical', `${chubbyR.successes} of ${chubbyR.n}`], ['Shuffled', `${chubbyRs.successes} of 1,000`]])}
+            <p>The table is annual spending divided by the rate, rounded to the nearest dollar. Four percent divides by 0.04, which is 25 times spending. At 3.5% the divisor is 0.035. At 4.5% it is 0.045. $100,000, $125,000, and $150,000 at 4% and at 3.5% match the <a href="/blog/chubby-fire-number-calculator">chubby FIRE post</a>. This page adds $80,000 and the 4.5% column. The post also works a 2026 federal tax example. Those tax dollars are not in the buttons.</p>
+            <div class="guide-table-scroll"><table class="year-table"><thead><tr><th>Annual spending</th><th>3.5% portfolio</th><th>4% portfolio</th><th>4.5% portfolio</th></tr></thead><tbody>${chubbyRows}</tbody></table></div>
+            <p>${shufSave(ctx, chubbyS)} That savings path is age 40, $600,000 invested, $220,000 of income, $125,000 of spending, 70% stocks, and a 1% real raise. The gap is $95,000 a year. ${histSave(chubbyH)} The withdrawal buttons are a different step. They start at age 50 with the portfolio already saved, which is the age on the blog example, not this savings median.</p>
+            <p class="callout">Open the button, then replace $125,000 with the spending you would actually have. A 4% draw that taxes gross up is no longer 4%. The <a href="/fat-fire-calculator">fat FIRE calculator</a> is $180,000. The <a href="/lean-fire-calculator">lean FIRE calculator</a> is $32,000. This is a sketch, not advice.</p>
+            <h2>Questions people ask next</h2>`
+    });
+
+    for (const page of [buildRuleIndex(ctx), ...buildRulePages(ctx)]) add(page);
+
     const hubOrder = [
-        ['Calculators', 'Preset links open the retirement and savings engine in your browser. The Social Security calculator estimates zero years and claiming age on this page. None of them run on a server.', ['coast-fire-calculator', 'early-retirement-calculator', 'fire-number-calculator', 'lean-fire-calculator', 'fat-fire-calculator', 'barista-fire-calculator', 'social-security-early-retirement-calculator']],
+        ['Calculators', 'Preset links open the retirement and savings engine in your browser. The Social Security calculator estimates zero years and claiming age on this page. The 4% rule income form only multiplies. None of them run on a server.', ['coast-fire-calculator', 'early-retirement-calculator', 'fire-number-calculator', 'lean-fire-calculator', 'chubby-fire-calculator', 'fat-fire-calculator', 'barista-fire-calculator', 'social-security-early-retirement-calculator', '4-percent-rule-income']],
+        ['4% rule income', 'Annual and monthly income at 3% to 5% for one portfolio. The index multiplies any other balance in the browser.', ['rule-500k', 'rule-1-million', 'rule-1-5-million', 'rule-2-million', 'rule-2-5-million', 'rule-3-million', 'rule-4-5-million', 'rule-5-million']],
         ['When and how much', 'Savings years and the portfolio those years are aiming at.', ['when-can-i-retire', 'fire-number', 'retire-at-40', 'retire-at-45', 'retire-at-50', 'retire-on-one-million', 'lean-fire', 'fat-fire', 'coast-fire']],
         ['Withdrawals and bad years', 'Rates, sequences, and the named crashes inside 1975–2024.', ['four-percent-rule', 'safe-withdrawal-rate', 'sequence-of-returns', 'market-crash-at-retirement']],
         ['Family, work, and tax', 'Kids, part-time pay, Social Security, and the conversion ladder.', ['fire-calculator-for-families', 'retiring-early-with-kids', 'barista-fire', 'social-security-early-retirement', 'roth-conversion-ladder']]
@@ -1100,7 +1159,7 @@ export function buildPages(ctx) {
         source: null,
         targetQuery: 'FIRE calculator guides',
         title: 'FIRE and early-retirement guides — FIREcalc',
-        description: 'Guides for lean FIRE, fat FIRE, barista FIRE, retiring at 40, 45, or 50, withdrawal rates, Social Security, and market crashes. Each one opens the calculator.',
+        description: 'Guides for lean FIRE, chubby FIRE, fat FIRE, barista FIRE, retiring at 40, 45, or 50, withdrawal rates, Social Security, and market crashes. Each one opens the calculator.',
         crumb: 'Guides',
         eyebrow: 'Guides',
         h1: 'FIRE and early-retirement guides',
@@ -1116,7 +1175,7 @@ export function buildPages(ctx) {
         groups: hubOrder,
         faqs: [
             { q: 'Do these pages calculate on a server?', a: 'No. A guide is static HTML. The Social Security early-retirement calculator estimates zero years and claiming age in your browser and does not call a server. The other calculator buttons are share links. The browser runs the plan.' },
-            { q: 'Which page is the 4% rule?', a: 'The 4% rule guide tests a textbook 30-year case and the six stress packs. The safe withdrawal rate guide compares 4%, 3.5%, 3.25%, and 3% on one portfolio.' },
+            { q: 'Which page is the 4% rule?', a: 'The 4% rule guide tests a textbook 30-year case and the six stress packs. The safe withdrawal rate guide compares 4%, 3.5%, 3.25%, and 3% on one portfolio. The 4% rule income pages multiply a portfolio by 3% to 5% and show the annual and monthly dollars. They do not print a new survival count.' },
             { q: 'Where is Coast FIRE?', a: 'The Coast FIRE guide explains the zero-contribution check. The Coast FIRE calculator opens that example directly.' },
             { q: 'Is this financial advice?', a: 'No. FIREcalc is a planning sketch. The limits of the data set are on every page and in the methodology note.' }
         ],

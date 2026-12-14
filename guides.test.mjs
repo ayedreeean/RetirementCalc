@@ -4,6 +4,8 @@ import { readFileSync } from 'node:fs';
 import { engine } from './mcp/engine.mjs';
 import { CONSENT_TEXT, SOURCES, ALLOWED_RETURNS } from './functions/_lib/signup.js';
 import { PLANS, runSavings, runRetirement, swrPlan } from './content/scenarios.mjs';
+import { RULE_SIZES, RULE_RATES, SAVINGS_AMOUNTS, annualIncome, monthlyCents, formatMonthly, portfolioForRate, grossUpCents } from './content/rule-income.mjs';
+import { existsSync } from 'node:fs';
 import { claimFactor, careerAverage } from './content/ss-estimate.mjs';
 
 const { FirecalcSim: Sim, FirecalcIO: IO, FirecalcPacks: Packs } = engine;
@@ -208,6 +210,9 @@ const NEW_PAGES = [
     ['lean-fire-calculator.html', '/lean-fire-calculator', 'lean-fire-calculator'],
     ['barista-fire-calculator.html', '/barista-fire-calculator', 'barista-fire-calculator'],
     ['fat-fire-calculator.html', '/fat-fire-calculator', 'fat-fire-calculator'],
+    ['chubby-fire-calculator.html', '/chubby-fire-calculator', 'chubby-fire-calculator'],
+    ['4-percent-rule/index.html', '/4-percent-rule', '4-percent-rule'],
+    ...RULE_SIZES.map((size) => [`4-percent-rule/${size.slug}.html`, `/4-percent-rule/${size.slug}`, `rule-${size.slug}`]),
     ['social-security-early-retirement-calculator.html', '/social-security-early-retirement-calculator', 'social-security-early-retirement-calculator']
 ];
 
@@ -363,6 +368,98 @@ test('new guides and calculator pages are static HTML with real engine numbers',
     assert.match(fatCalc, /\$4,500,000/);
     assert.match(fatCalc, /\$180,000/);
     assert.match(fatCalc, /guides\/fat-fire/);
+    assert.match(fatCalc, /href="\/chubby-fire-calculator"/);
+    assert.match(read('lean-fire-calculator.html'), /href="\/chubby-fire-calculator"/);
+});
+
+function pageFile(path) {
+    if (path === '/') return 'index.html';
+    const clean = path.replace(/\/$/, '');
+    const candidates = [clean.slice(1), clean.slice(1) + '.html', clean.slice(1) + '/index.html'];
+    return candidates.find((file) => existsSync(file)) || null;
+}
+
+test('chubby FIRE and 4% income pages keep the arithmetic and internal links', () => {
+    const chubby = read('chubby-fire-calculator.html');
+    assert.match(chubby, /<title>Chubby FIRE calculator — FIREcalc<\/title>/);
+    assert.match(chubby, /<link rel="canonical" href="https:\/\/firecalc\.ai\/chubby-fire-calculator">/);
+    assert.match(chubby, /chubby FIRE calculator/i);
+    assert.match(chubby, /href="\/blog\/chubby-fire-number-calculator"/);
+    assert.match(chubby, /href="\/fat-fire-calculator"/);
+    assert.match(chubby, /href="\/lean-fire-calculator"/);
+    for (const spending of [80000, 100000, 125000, 150000]) {
+        for (const tenths of [35, 40, 45]) {
+            const portfolio = portfolioForRate(spending, tenths);
+            assert.ok(chubby.includes('$' + portfolio.toLocaleString('en-US')), `${spending} at ${tenths}`);
+        }
+    }
+    assert.equal(portfolioForRate(125000, 40), 3125000);
+    assert.equal(portfolioForRate(125000, 35), 3571429);
+    assert.equal(portfolioForRate(80000, 45), 1777778);
+    assert.match(read('blog/chubby-fire-number-calculator.html'), /href="\/chubby-fire-calculator"/);
+    assert.match(read('index.html'), /href="\/chubby-fire-calculator"/);
+    assert.match(read('index.html'), /href="\/4-percent-rule"/);
+
+    const index = read('4-percent-rule/index.html');
+    assert.match(index, /<link rel="canonical" href="https:\/\/firecalc\.ai\/4-percent-rule">/);
+    assert.match(index, /id="rule-portfolio"/);
+    assert.match(index, /125,000 times 0\.04 is \$5,000/);
+    assert.match(index, /4,500,000 times 0\.04 is \$180,000/);
+    assert.doesNotMatch(index, /fetch\(|\/api\/compute|runRetirementTrial/);
+    assert.equal(annualIncome(125000, 40), 5000);
+    assert.equal(annualIncome(4500000, 40), 180000);
+    assert.equal(formatMonthly(monthlyCents(5000)), '$416.67');
+    assert.equal(formatMonthly(monthlyCents(40000)), '$3,333.33');
+    assert.equal(formatMonthly(monthlyCents(180000)), '$15,000');
+
+    const footer = read('guides/four-percent-rule.html');
+    assert.match(footer, /aria-label="Calculators"/);
+    assert.match(footer, /href="\/chubby-fire-calculator"/);
+    assert.match(footer, /href="\/4-percent-rule"/);
+    assert.match(read('blog/index.html'), /aria-label="Calculators"/);
+    assert.match(read('guides/fire-number.html'), /aria-label="Calculators"/);
+
+    for (const size of RULE_SIZES) {
+        const html = read(`4-percent-rule/${size.slug}.html`);
+        assert.match(html, new RegExp(`<link rel="canonical" href="https://firecalc.ai/4-percent-rule/${size.slug}">`));
+        assert.match(html, new RegExp(`<h1 class="display">4% rule on ${size.label.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}: how much income\\?<\\/h1>`));
+        assert.match(html, /href="\/guides\/four-percent-rule"/);
+        assert.match(html, /href="\/guides\/safe-withdrawal-rate"/);
+        assert.match(html, /href="\/blog\/is-the-4-percent-rule-safe-for-early-retirees"/);
+        assert.match(html, /href="\/guides\/sequence-of-returns"/);
+        for (const tenths of RULE_RATES) {
+            const annual = annualIncome(size.portfolio, tenths);
+            assert.ok(html.includes('$' + annual.toLocaleString('en-US')), `${size.slug} ${tenths}`);
+            assert.ok(html.includes(formatMonthly(monthlyCents(annual))), `${size.slug} monthly ${tenths}`);
+        }
+        const four = annualIncome(size.portfolio, 40);
+        assert.ok(html.includes(formatMonthly(grossUpCents(four, 15))), size.slug + ' tax');
+        for (const save of SAVINGS_AMOUNTS) {
+            const result = runSavings({
+                currentAge: 35,
+                currentSavings: 0,
+                income: save,
+                expenses: 0,
+                targetAmount: size.portfolio,
+                stockAllocationPercent: 70,
+                incomeGrowthPercent: 0,
+                simulationCount: 1000,
+                returnMode: 'shuffled'
+            });
+            if (result.median == null) assert.match(html, /median path did not arrive within 50 years/);
+            else assert.match(html, new RegExp(`the median path takes ${result.median} years`));
+            assert.match(html, new RegExp(`${size.portfolio / save} years of contributions`));
+        }
+        const links = [...html.matchAll(/href="(\/[^"?#:][^"]*)"/g)].map((item) => item[1].replace(/&amp;/g, '&').split('#')[0].split('?')[0]);
+        for (const link of links) {
+            assert.ok(pageFile(link), `${size.slug} missing ${link}`);
+        }
+    }
+    for (const file of ['chubby-fire-calculator.html', '4-percent-rule/index.html', 'guides/index.html']) {
+        const html = read(file);
+        const links = [...html.matchAll(/href="(\/[^"?#:][^"]*)"/g)].map((item) => item[1].replace(/&amp;/g, '&').split('#')[0].split('?')[0]);
+        for (const link of links) assert.ok(pageFile(link), `${file} missing ${link}`);
+    }
 });
 
 test('early-retirement Social Security factors match the SSA whole-year chart', () => {
