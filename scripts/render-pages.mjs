@@ -59,9 +59,37 @@ function strip(value) {
 
 const BRAND = `<a class="brand" href="/" aria-label="FIREcalc home"><svg class="brand-mark" viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><defs><linearGradient id="brandSun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBC77A"/><stop offset="1" stop-color="#EE8F3A"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="#0F7B6C"/><circle cx="16" cy="19.5" r="7.5" fill="url(#brandSun)"/><rect x="3" y="19.5" width="26" height="10" fill="#0F7B6C"/><path d="M5.5 24.5l5.5-2.8 4.6 1.8 5.6-5.4 5.3-2.6" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="brand-name">FIREcalc</span></a>`;
 
+const CALCULATOR_LINKS = [
+    ['/', 'Calculator'],
+    ['/fire-number-calculator', 'FIRE number'],
+    ['/lean-fire-calculator', 'Lean FIRE'],
+    ['/chubby-fire-calculator', 'Chubby FIRE'],
+    ['/fat-fire-calculator', 'Fat FIRE'],
+    ['/coast-fire-calculator', 'Coast FIRE'],
+    ['/barista-fire-calculator', 'Barista FIRE'],
+    ['/early-retirement-calculator', 'Early retirement'],
+    ['/social-security-early-retirement-calculator', 'Social Security'],
+    ['/4-percent-rule', '4% rule income']
+];
+
+function calculatorNav() {
+    const links = CALCULATOR_LINKS.map(([path, label]) => `<a href="${path}">${label}</a>`).join('');
+    return `<nav class="footer-calcs" aria-label="Calculators"><strong>Calculators</strong>${links}</nav>`;
+}
+
+function siteFooter() {
+    return `<footer class="hub-footer"><nav aria-label="Footer"><a href="/">Calculator</a><a href="/guides">Guides</a><a href="/blog">Blog</a><a href="/ai">Agent &amp; plugins</a><a href="/llms-full.txt">Methodology</a><a href="/privacy-policy.html">Privacy</a><a href="/unsubscribe">Unsubscribe</a></nav>${calculatorNav()}<p>FIREcalc is a planning sketch, not financial advice. Calculations run in your browser. A share link you choose to email is stored only if you opt in.</p></footer>`;
+}
+
 function jsonLd(page, faqs) {
     const url = `https://firecalc.ai${page.path}`;
-    const crumbs = page.kind === 'hub'
+    const crumbs = page.parent
+        ? [
+            { '@type': 'ListItem', position: 1, name: 'FIREcalc', item: 'https://firecalc.ai/' },
+            { '@type': 'ListItem', position: 2, name: page.parent.name, item: `https://firecalc.ai${page.parent.href}` },
+            { '@type': 'ListItem', position: 3, name: page.h1, item: url }
+        ]
+        : page.kind === 'hub'
         ? [
             { '@type': 'ListItem', position: 1, name: 'FIREcalc', item: 'https://firecalc.ai/' },
             { '@type': 'ListItem', position: 2, name: 'Guides', item: url }
@@ -177,7 +205,9 @@ function render(page) {
     }
     const url = `https://firecalc.ai${page.path}`;
     const buttons = (page.links || []).map(item => `<a class="btn ${item.ghost ? 'btn-ghost' : 'btn-primary'}" href="${href(item.href)}">${esc(item.label)}</a>`).join('');
-    const crumb = page.kind === 'hub'
+    const crumb = page.parent
+        ? `<a href="/">FIREcalc</a> · <a href="${esc(page.parent.href)}">${esc(page.parent.name)}</a> · <span aria-current="page">${esc(page.crumb)}</span>`
+        : page.kind === 'hub'
         ? `<a href="/">FIREcalc</a> · <span aria-current="page">Guides</span>`
         : page.kind === 'guide'
             ? `<a href="/">FIREcalc</a> · <a href="/guides">Guides</a> · <span aria-current="page">${esc(page.crumb)}</span>`
@@ -262,7 +292,7 @@ function render(page) {
         </div>
         ${signup(page)}
         ${relatedNav(page)}
-        <footer class="hub-footer"><nav aria-label="Footer"><a href="/">Calculator</a><a href="/guides">Guides</a><a href="/blog">Blog</a><a href="/ai">Agent &amp; plugins</a><a href="/llms-full.txt">Methodology</a><a href="/privacy-policy.html">Privacy</a><a href="/unsubscribe">Unsubscribe</a></nav><p>FIREcalc is a planning sketch, not financial advice. Calculations run in your browser. A share link you choose to email is stored only if you opt in.</p></footer>
+        ${siteFooter()}
     </main>
     <script defer src="/signup.js?v=1"></script>${page.scriptSrc ? `\n    <script defer src="${esc(page.scriptSrc)}"></script>` : ''}
 </body>
@@ -305,6 +335,7 @@ for (const page of pages) {
     let html = render(page);
     html = itemListFix(page, html);
     html = html.replace(/href="([^"]*)"/g, (match, url) => `href="${url.replace(/&amp;/g, '&').replace(/&/g, '&amp;')}"`);
+    mkdirSync(dirname(page.file), { recursive: true });
     writeFileSync(page.file, html);
     console.log(page.path, '->', page.file);
 }
@@ -425,6 +456,12 @@ for (const [file, extras] of Object.entries(legacyExtras)) {
     if (!html.includes('>All guides<')) {
         html = html.replace('</ul></nav>', '</ul><p><a href="/guides">All guides</a></p></nav>');
     }
+    if (!html.includes('aria-label="Calculators"')) {
+        html = html.replace(
+            '<p>FIREcalc is a planning sketch, not financial advice.',
+            calculatorNav() + '<p>FIREcalc is a planning sketch, not financial advice.'
+        );
+    }
     writeFileSync(file, html);
     console.log('patched', file);
 }
@@ -461,7 +498,7 @@ function blogChrome(current) {
     </header>`;
 }
 
-const BLOG_FOOTER = `<footer class="hub-footer"><nav aria-label="Footer"><a href="/">Calculator</a><a href="/guides">Guides</a><a href="/blog">Blog</a><a href="/ai">Agent &amp; plugins</a><a href="/llms-full.txt">Methodology</a><a href="/privacy-policy.html">Privacy</a><a href="/unsubscribe">Unsubscribe</a></nav><p>FIREcalc is a planning sketch, not financial advice. Calculations run in your browser. A share link you choose to email is stored only if you opt in.</p></footer>`;
+const BLOG_FOOTER = siteFooter();
 
 function blogHead(title, description, url, json) {
     return `<!DOCTYPE html>

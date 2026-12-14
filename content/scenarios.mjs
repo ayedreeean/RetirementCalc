@@ -163,6 +163,11 @@ export const PLANS = {
     fatRet: { ...baseRetirement, retirementAge: 51, retirementSavings: 4500000, annualWithdrawal: 180000, stockAllocationPercent: 60, horizonYears: 40, returnMode: 'historical' },
     fatRetShuf: { ...baseRetirement, retirementAge: 51, retirementSavings: 4500000, annualWithdrawal: 180000, stockAllocationPercent: 60, horizonYears: 40, returnMode: 'shuffled' },
 
+    chubbySave: { currentAge: 40, currentSavings: 600000, income: 220000, expenses: 125000, targetAmount: 3125000, stockAllocationPercent: 70, incomeGrowthPercent: 1, simulationCount: 1000, returnMode: 'shuffled' },
+    chubbySaveHist: { currentAge: 40, currentSavings: 600000, income: 220000, expenses: 125000, targetAmount: 3125000, stockAllocationPercent: 70, incomeGrowthPercent: 1, simulationCount: 1000, returnMode: 'historical' },
+    chubbyRet: { ...baseRetirement, retirementAge: 50, retirementSavings: 3125000, annualWithdrawal: 125000, stockAllocationPercent: 60, horizonYears: 40, returnMode: 'historical' },
+    chubbyRetShuf: { ...baseRetirement, retirementAge: 50, retirementSavings: 3125000, annualWithdrawal: 125000, stockAllocationPercent: 60, horizonYears: 40, returnMode: 'shuffled' },
+
     barOff: { ...baseRetirement, retirementAge: 45, retirementSavings: 700000, annualWithdrawal: 48000, stockAllocationPercent: 60, horizonYears: 45, returnMode: 'historical' },
     barOffShuf: { ...baseRetirement, retirementAge: 45, retirementSavings: 700000, annualWithdrawal: 48000, stockAllocationPercent: 60, horizonYears: 45, returnMode: 'shuffled' },
     barOn: { ...baseRetirement, retirementAge: 45, retirementSavings: 700000, annualWithdrawal: 48000, stockAllocationPercent: 60, horizonYears: 45, returnMode: 'historical', includeOtherIncome: true, monthlyOtherIncome: 1500, otherIncomeDuration: 15 },

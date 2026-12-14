@@ -42,6 +42,16 @@ Static pages. They open a share link. The browser runs the plan. They are not a 
 - [A crash in the first year](https://firecalc.ai/guides/market-crash-at-retirement): Named stress packs for 2000, 2008, and 2022. One path each
 - [Coast FIRE calculator](https://firecalc.ai/coast-fire-calculator): Zero contributions. A worked table gives the smallest whole-dollar balance whose median shuffled path (seed 246813, 1,000 paths, 80% stocks) reaches $1,500,000 by age 65: $75,525 at 25, $108,665 at 30, $155,512 at 35, and $219,314 at 40. The buttons still time a balance. They do not search
 - [Early retirement calculator](https://firecalc.ai/early-retirement-calculator): Opens a retirement at 45, $70,000 of spending from $1,750,000. Same engine, in the browser. Not the Social Security benefit page
+- [Chubby FIRE calculator](https://firecalc.ai/chubby-fire-calculator): Spending from $80,000 to $150,000. The worked example is $125,000 from $3,125,000, a 4% withdrawal. Same engine as lean and fat
+- [4% rule income](https://firecalc.ai/4-percent-rule): Portfolio times 3% to 5%, in the browser. No server. Links one page per portfolio size
+- [4% rule on $500,000](https://firecalc.ai/4-percent-rule/500k): Annual and monthly income at 3% to 5%. Four percent is $20,000 a year
+- [4% rule on $1 million](https://firecalc.ai/4-percent-rule/1-million): Annual and monthly income at 3% to 5%. Four percent is $40,000 a year
+- [4% rule on $1.5 million](https://firecalc.ai/4-percent-rule/1-5-million): Annual and monthly income at 3% to 5%. Four percent is $60,000 a year
+- [4% rule on $2 million](https://firecalc.ai/4-percent-rule/2-million): Annual and monthly income at 3% to 5%. Four percent is $80,000 a year
+- [4% rule on $2.5 million](https://firecalc.ai/4-percent-rule/2-5-million): Annual and monthly income at 3% to 5%. Four percent is $100,000 a year
+- [4% rule on $3 million](https://firecalc.ai/4-percent-rule/3-million): Annual and monthly income at 3% to 5%. Four percent is $120,000 a year
+- [4% rule on $4.5 million](https://firecalc.ai/4-percent-rule/4-5-million): Annual and monthly income at 3% to 5%. Four percent is $180,000 a year
+- [4% rule on $5 million](https://firecalc.ai/4-percent-rule/5-million): Annual and monthly income at 3% to 5%. Four percent is $200,000 a year
 
 ## Blog
 
