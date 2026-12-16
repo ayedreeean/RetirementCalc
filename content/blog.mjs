@@ -5,6 +5,88 @@
 
 export const BLOG_POSTS = [
     {
+        slug: 'how-much-money-should-i-have-saved-by-45',
+        title: 'How Much Money Should I Have Saved by 45? Benchmarks vs. a FIRE Number — FIREcalc',
+        h1: 'How Much Money Should I Have Saved by 45? Benchmarks vs. a FIRE Number',
+        description: 'How much money should I have saved by 45 is a salary multiple, such as Fidelity’s 4 times income, or a FIRE number from spending. The Fed’s 2025 survey is what families hold.',
+        crumb: 'Saved by 45',
+        eyebrow: 'Savings benchmarks',
+        published: '2026-12-16',
+        updated: '2026-12-16',
+        card: 'Fidelity’s 4 times salary, T. Rowe Price’s range, the Fed’s 2025 balances, and one FIRE-number illustration.',
+        lede: 'How much money should I have saved by 45 is either a salary multiple, such as Fidelity’s 4 times income on the way to age 67, or a FIRE number: spending divided by the withdrawal rate you will test. The Federal Reserve’s 2025 survey says what families hold. It does not name a target.',
+        hint: 'The savings button is age 45, $400,000 already saved, income $100,000, current spending $67,000, and a goal of $1,200,000. The $33,000 gap is $25,500 plus $7,500. Stocks are 80 percent. Income growth is 0. The retirement button starts at 45 with $1,200,000, withdraws $48,000, and runs 45 years, to age 90. Stocks are 60 percent. Tax is 0 percent. Social Security is off. Both use the illustration on this page. This page does not print a success count for those links.',
+        links: [
+            {
+                label: 'Open the $400,000 balance at 45',
+                savings: {
+                    currentAge: 45,
+                    currentSavings: 400000,
+                    income: 100000,
+                    expenses: 67000,
+                    targetAmount: 1200000,
+                    stockAllocationPercent: 80,
+                    incomeGrowthPercent: 0,
+                    simulationCount: 1000,
+                    returnMode: 'shuffled'
+                }
+            },
+            {
+                label: 'Test $48,000 from $1,200,000',
+                retirement: {
+                    retirementAge: 45,
+                    retirementSavings: 1200000,
+                    annualWithdrawal: 48000,
+                    stockAllocationPercent: 60,
+                    horizonYears: 45,
+                    returnMode: 'historical'
+                }
+            },
+            { label: 'FIRE number calculator', href: '/fire-number-calculator', ghost: true }
+        ],
+        related: ['fire-number', 'retire-at-45', 'when-can-i-retire', 'four-percent-rule'],
+        faqs: [
+            { q: 'Is 4 times salary enough to retire at 45?', a: 'Fidelity’s 4 times factor at 45 is a checkpoint toward 10 times income at 67. T. Rowe Price’s 2.5 to 4 times range at 45 is a step toward retirement at 65, with Social Security included. A FIRE number for stopping at 45 is spending divided by the rate you will test. In this page’s illustration, 4 times a $100,000 salary is $400,000, and $48,000 of spending at 4 percent is $1,200,000.' },
+            { q: 'How much do families actually have saved around age 45?', a: 'The 2025 Survey of Consumer Finances does not print a balance for age 45. Among families with an IRA or a defined-contribution plan, the mean in the 45–54 band is $415,800. The median for that band is not shown. Across all ages, 54.9 percent of families held a retirement account, and the median among those that did was $106,000.' },
+            { q: 'Can a 45-year-old use the 2027 catch-up contribution?', a: 'No. IR-2026-136 sets the catch-up at $8,500 for employees aged 50 and over, and those participants generally can contribute up to $34,000. The higher catch-up of $11,750 is for ages 60 through 63. At 45 the deferral is $25,500 and the IRA limit is $7,500, if both are available. This page’s $33,000 is those two figures added.' },
+            { q: 'Will FIREcalc score you against 4 times salary?', a: 'No. You type the balance, the income, the spending, and the target. The calculator does not look up a salary multiple. The buttons fill in the illustration. They do not print a success count on this page.' }
+        ],
+        body: `
+            <p>How much money should I have saved by 45 is asked as if it had one answer. A salary multiple is a checkpoint on the way to a retirement around 65 or 67. A FIRE number is annual spending divided by the withdrawal rate you will test, including a stop at 45. The Survey of Consumer Finances is what families report holding. The spending table stays on the <a href="/blog/how-much-to-retire-at-40-45-50-or-55">retire-at-40-through-55 post</a>. A worked retirement at 45 stays on the <a href="/guides/retire-at-45">retire-at-45 guide</a>.</p>
+            <h2>Salary multiples, and whose they are</h2>
+            <p>Fidelity prints 4 times salary by age 45 on two pages. The <a href="https://www.fidelity.com/learning-center/personal-finance/retirement/how-to-plan-for-retirement">December 8, 2026 checklist</a> says 3 times by 40, 4 times by 45, 6 times by 50, 8 times by 60, and 10 times by 67. The <a href="https://www.fidelity.com/learning-center/personal-finance/retire-better-40s">November 16, 2026 playbook</a> repeats 4 times income by 45, then 6, 8, and 10 times on those later birthdays. The assumptions are on the <a href="https://www.fidelity.com/viewpoints/retirement/how-much-do-i-need-to-retire">September 25, 2026 milestones article</a>: save 15 percent of income from age 25, including any employer match; keep more than half of savings in stocks; retire at 67; and maintain the preretirement lifestyle. That article lists 1 times income by 30, 3 times by 40, 6 times by 50, and 8 times by 60. It does not print a factor for 45. The 4 times figure here is from the checklist and the playbook.</p>
+            <p>The same article says 15 percent from 25 can help reach 10 times income by 67, that savings are planned to provide about 45 percent of pretax preretirement income, and that a sustainable withdrawal is no more than 4 to 5 percent a year, adjusted for inflation. A hypothetical retirement at 65 on that page needs at least 12 times preretirement income. Waiting until 70 needs 8 times final income. Four times salary at 45 is a checkpoint on the way to 67.</p>
+            <p><a href="https://www.troweprice.com/en/us/insights/youre-age-35-50-or-60-how-much-saved-for-retirement">T. Rowe Price’s April 2026 article</a> prints a range in Figure 1: 2.5 to 4 times salary at 45, and 7.5 to 13.5 times at 65. The person retires at 65 and withdraws 4 percent of assets, which the article says is meant to support inflation-adjusted spending over 30 years. Income grows at 5 percent until 45 and at 3 percent after. Returns before retirement are 7 percent before taxes, and savings grow tax-deferred. The ranges cover individuals with household income approximately $75,000 to $300,000 and couples at $100,000 to $400,000. Saving starts at 6 percent at 25 and rises one point a year. Fifteen percent of income, including employer contributions, is the article’s level for many people. The age-65 multiple also reflects a 5 percent spending cut, taxes, and Social Security from the SSA.gov Quick Calculator. The age-45 range is a step toward 65.</p>
+            <h2>What the Federal Reserve measured</h2>
+            <p>The multiples are targets. The Survey of Consumer Finances is a measurement. The Federal Reserve’s October 2026 bulletin, <a href="https://www.federalreserve.gov/publications/files/scf26.pdf">Changes in U.S. Family Finances from 2022 to 2025</a>, is the latest wave. Its dollar amounts are in 2025 dollars unless the report says otherwise. Age is the age of the reference person: the male in a mixed-sex couple, the older person in a same-sex couple. A 45-year-old who is not the reference person is not in the 45–54 row.</p>
+            <p>Table 3 covers retirement accounts for families of every age. The bulletin defines them as individual retirement accounts, Keogh accounts, and certain employer accounts, including 401(k), 403(b), and thrift savings accounts. In 2025, 54.9 percent of families held one, up from 54.3 percent in 2022. Among holders, the median was $106,000 and the mean was $451,100. The 2022 figures, in 2025 dollars, were a median of $95,200 and a mean of $365,700. Families with no retirement account are outside that median. The mean sits above the median because large accounts pull it up.</p>
+            <p>The bulletin does not print a median for age 45 or for ages 45–54. Table A prints the mean for families that have an IRA or a defined-contribution plan. The 2025 column is below. Medians by age rose and are not shown. A reference person who is 45 is inside the 45–54 mean of $415,800. That mean is not a typical balance, and it is not a target.</p>
+            <div class="guide-table-scroll"><table class="year-table"><thead><tr><th>Age of the reference person</th><th>Mean, families with an IRA or defined-contribution plan, 2025</th></tr></thead><tbody>
+            <tr><td>Less than 35</td><td>$48,400</td></tr>
+            <tr><td>35–44</td><td>$182,400</td></tr>
+            <tr><td>45–54</td><td>$415,800</td></tr>
+            <tr><td>55–64</td><td>$670,200</td></tr>
+            </tbody></table></div>
+            <p>Box 2 says that in 2025 around 70 percent of families aged 45 to 64 participated in any retirement plan, including a defined-benefit pension. That is participation, not a balance. Pensions and Social Security are outside the figures above.</p>
+            <h2>One illustration: 4 times salary against a FIRE number</h2>
+            <p>The salary in this section is $100,000, inside T. Rowe Price’s individual income band. The retirement spending is $48,000. Both are an illustration, so the multiplication can be checked. Four times $100,000 is $400,000. The bottom of T. Rowe Price’s age-45 range is 2.5 times $100,000, or $250,000. The Fed’s $415,800 is a mean for families ages 45–54 who have an account. It is not 4 times this salary.</p>
+            <p>A FIRE number starts from spending. The <a href="/guides/fire-number">FIRE number guide</a> divides annual spending by the rate you will test. Suppose this illustration spends $48,000 a year in retirement. At 4 percent, $48,000 divided by 0.04 is $1,200,000, which is 25 times $48,000, because 1 divided by 0.04 is 25. At 3.5 percent, $48,000 divided by 0.035 is 1,371,428.571…, which rounds to $1,371,429. The 4 percent figure people cite is the inflation-adjusted withdrawal associated with William Bengen’s 1994 paper and the Trinity study (Cooley, Hubbard, and Walz, 1998), about historical cohorts of roughly 30 years. The division here does not extend that research to a retirement that starts at 45.</p>
+            <div class="guide-table-scroll"><table class="year-table"><thead><tr><th>This illustration</th><th>Dollars</th></tr></thead><tbody>
+            <tr><td>4 times a $100,000 salary</td><td>$400,000</td></tr>
+            <tr><td>2.5 times the same salary</td><td>$250,000</td></tr>
+            <tr><td>4 percent of $400,000</td><td>$16,000</td></tr>
+            <tr><td>$48,000 divided by 0.04</td><td>$1,200,000</td></tr>
+            <tr><td>$48,000 divided by 0.035</td><td>$1,371,429</td></tr>
+            </tbody></table></div>
+            <p>$1,200,000 minus $400,000 is $800,000. Four percent of the $400,000 checkpoint is $16,000 a year, $32,000 below the $48,000 this illustration spends. On a flat $100,000 salary, which the milestone does not require, 10 times income at 67 is $1,000,000, and 4 to 5 percent of that is $40,000 to $50,000. Fidelity’s “about 45 percent” of that salary is $45,000, between those two withdrawals. The comparison is arithmetic on this page. Every extra $1,000 of spending is $25,000 of portfolio at 4 percent. Other spending levels, and the horizon test, stay on the retire-at-45 guide and the portfolio-size post.</p>
+            <h2>What the 2027 limits add at age 45</h2>
+            <p><a href="https://www.irs.gov/newsroom/401k-limit-increases-to-25500-for-2027-ira-limit-remains-7500">IR-2026-136</a> (November 12, 2026) sets the 2027 employee deferral at $25,500 for a 401(k), 403(b), governmental 457 plan, or the Thrift Savings Plan, and leaves the IRA limit at $7,500. Adding them is $33,000. The release does not print that sum. It is an addition on this page, and only when both are open. Compensation has to cover the IRA, a plan can set a lower deferral, and the IRA phases out with income in the cases the release lists. The <a href="/blog/401k-ira-hsa-contribution-limits-2027">2027 limits post</a> quotes those ranges. The catch-up is not available at 45. The release sets it at $8,500 for employees aged 50 and over, and says those participants generally can contribute up to $34,000. The higher catch-up of $11,750 is for ages 60, 61, 62, and 63. An HSA is a separate limit. This section does not add it to the $33,000.</p>
+            <p>Five years of $33,000, from 45 through 49, with no return and no match, is $165,000. The gap from $400,000 to $1,200,000 is $800,000, so $635,000 of it is still unfilled by those contributions. Growth, a match, saving above the caps, lower spending, or more years of work can close more. The savings button is age 45, $400,000 saved, income $100,000, spending $67,000, target $1,200,000. The $67,000 makes this year’s gap equal $33,000. The $48,000 is the retirement spending behind the target. The retirement button withdraws $48,000 from $1,200,000 for 45 years, tax at 0 percent, Social Security off. Replace both before you treat a result as yours.</p>
+            <h2>If the balance is behind either number</h2>
+            <p>$400,000 meets Fidelity’s factor and the top of T. Rowe Price’s age-45 range on this $100,000 salary, and it is $800,000 under the 4 percent portfolio for $48,000 of spending. Those are different shortfalls. Fidelity, for someone over 40, names higher saving, lower spending, and working longer. T. Rowe Price names the full employer match, a gradual rise in the savings rate, and a review of spending, and it reserves catch-up contributions for age 50 or older. The dollar target is still spending divided by the rate. A 65 or 67 checkpoint is a later birthday than a stop at 45. Social Security in this calculator stays off until you type a benefit. The portfolio-size post is where the length of the retirement changes the test.</p>
+            <p class="callout">The 4 times factor is Fidelity’s checklist and playbook. The assumptions are the September 25, 2026 milestones article. The 2.5 to 4 times range is T. Rowe Price’s Figure 1. The balances are the Federal Reserve bulletin. The $25,500, $7,500, $8,500, $34,000, and $11,750 figures are IR-2026-136. The $100,000 salary and the $48,000 of spending are an illustration. This is not advice.</p>`
+    },
+    {
         slug: 'chubby-fire-number-calculator',
         title: 'Chubby FIRE Calculator: How Much You Need for a $100k–$150k Retirement — FIREcalc',
         h1: 'Chubby FIRE Calculator: How Much You Need for a $100k–$150k Retirement',

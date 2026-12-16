@@ -236,9 +236,15 @@
   </url>
   <url>
     <loc>https://firecalc.ai/blog</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://firecalc.ai/blog/how-much-money-should-i-have-saved-by-45</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://firecalc.ai/blog/chubby-fire-number-calculator</loc>
@@ -284,7 +290,7 @@
   </url>
   <url>
     <loc>https://firecalc.ai/blog/rss.xml</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.3</priority>
   </url>

@@ -37,7 +37,7 @@ test('blog index, posts, feed, sitemap, and llms.txt stay in sync', () => {
     assert.match(index, /href="\/blog\/rss\.xml"/);
     assert.match(sitemap, /<loc>https:\/\/firecalc\.ai\/blog<\/loc>/);
     assert.match(llms, /https:\/\/firecalc\.ai\/blog\)/);
-    assert.equal(BLOG_POSTS.length >= 4 && BLOG_POSTS.length <= 7, true);
+    assert.equal(BLOG_POSTS.length >= 4 && BLOG_POSTS.length <= 8, true);
 
     const rss = read('blog/rss.xml');
     assert.match(rss, /<rss version="2\.0"/);
@@ -175,4 +175,36 @@ test('blog index, posts, feed, sitemap, and llms.txt stay in sync', () => {
     assert.match(penalty, /href="\/social-security-early-retirement-calculator\?pia=2400&amp;years=35&amp;age=62"/);
     assert.match(penalty, /ssMonthlyBenefit=2400/);
     assert.match(penalty, /ssClaimingAge=62/);
+
+    const saved = read('blog/how-much-money-should-i-have-saved-by-45.html');
+    assert.match(saved, /how much money should i have saved by 45/i);
+    assert.match(saved, /How Much Money Should I Have Saved by 45\?/);
+    assert.match(saved, /\$400,000/);
+    assert.match(saved, /\$250,000/);
+    assert.match(saved, /\$1,200,000/);
+    assert.match(saved, /\$1,371,429/);
+    assert.match(saved, /\$415,800/);
+    assert.match(saved, /\$106,000/);
+    assert.match(saved, /54\.9 percent/);
+    assert.match(saved, /\$25,500/);
+    assert.match(saved, /\$7,500/);
+    assert.match(saved, /\$33,000/);
+    assert.match(saved, /\$8,500/);
+    assert.match(saved, /\$34,000/);
+    assert.match(saved, /federalreserve\.gov\/publications\/files\/scf26\.pdf/);
+    assert.match(saved, /how-to-plan-for-retirement/);
+    assert.match(saved, /retire-better-40s/);
+    assert.match(saved, /how-much-do-i-need-to-retire/);
+    assert.match(saved, /youre-age-35-50-or-60-how-much-saved-for-retirement/);
+    assert.match(saved, /IR-2026-136/);
+    assert.match(saved, /href="\/guides\/fire-number"/);
+    assert.match(saved, /href="\/guides\/retire-at-45"/);
+    assert.match(saved, /href="\/blog\/how-much-to-retire-at-40-45-50-or-55"/);
+    assert.match(saved, /href="\/blog\/401k-ira-hsa-contribution-limits-2027"/);
+    assert.match(saved, /currentAge=45/);
+    assert.match(saved, /currentSavings=400000/);
+    assert.match(saved, /targetAmount=1200000/);
+    assert.match(saved, /retirementSavings=1200000/);
+    assert.match(saved, /annualWithdrawal=48000/);
+    assert.match(saved, /datetime="2026-12-16"/);
 });
