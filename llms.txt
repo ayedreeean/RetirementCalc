@@ -58,6 +58,7 @@ Static pages. They open a share link. The browser runs the plan. They are not a 
 Dated posts. Static HTML. Each one links to guides and opens a share link. They are not a compute API.
 
 - [Blog](https://firecalc.ai/blog): Dated notes next to the evergreen guides. [RSS](https://firecalc.ai/blog/rss.xml)
+- [How Much Money Should I Have Saved by 45? Benchmarks vs. a FIRE Number](https://firecalc.ai/blog/how-much-money-should-i-have-saved-by-45): Fidelity’s 4 times salary, T. Rowe Price’s range, the Fed’s 2025 balances, and one FIRE-number illustration.
 - [Chubby FIRE Calculator: How Much You Need for a $100k–$150k Retirement](https://firecalc.ai/blog/chubby-fire-number-calculator): The $100,000–$150,000 band, the portfolio at 4% and 3.5%, and what an early retiree still has to type.
 - [Social Security Early Retirement Penalty Chart: What You Lose Claiming at 62–66 (2027)](https://firecalc.ai/blog/social-security-early-retirement-penalty-chart): The permanent reduction for claiming at 62–66, and the 2027 earnings test beside it.
 - [2027 401(k), IRA, HSA and FSA limits](https://firecalc.ai/blog/401k-ira-hsa-contribution-limits-2027): IRS figures for 2027, including the Publication 969 age-55 HSA addition and the health FSA limit in Revenue Procedure 2026-35. No estimated limits.
