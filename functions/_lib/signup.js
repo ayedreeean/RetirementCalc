@@ -38,11 +38,13 @@ export const SOURCES = new Set([
     'social-security-early-retirement-calculator',
     '4-percent-rule',
     'rule-500k',
+    'rule-750k',
     'rule-1-million',
     'rule-1-5-million',
     'rule-2-million',
     'rule-2-5-million',
     'rule-3-million',
+    'rule-4-million',
     'rule-4-5-million',
     'rule-5-million'
 ]);
@@ -78,11 +80,13 @@ export const ALLOWED_RETURNS = new Set([
     '/social-security-early-retirement-calculator',
     '/4-percent-rule',
     '/4-percent-rule/500k',
+    '/4-percent-rule/750k',
     '/4-percent-rule/1-million',
     '/4-percent-rule/1-5-million',
     '/4-percent-rule/2-million',
     '/4-percent-rule/2-5-million',
     '/4-percent-rule/3-million',
+    '/4-percent-rule/4-million',
     '/4-percent-rule/4-5-million',
     '/4-percent-rule/5-million',
     '/unsubscribe'

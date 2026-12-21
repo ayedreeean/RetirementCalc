@@ -336,9 +336,14 @@ test('new guides and calculator pages are static HTML with real engine numbers',
     assert.match(coast, /\$219,314/);
 
     const early = read('early-retirement-calculator.html');
-    assert.match(early, /<title>Early retirement calculator — FIREcalc<\/title>/);
+    assert.match(early, /<title>Can I retire early\? Early retirement calculator — FIREcalc<\/title>/);
     assert.match(early, /<link rel="canonical" href="https:\/\/firecalc\.ai\/early-retirement-calculator">/);
-    assert.match(early, /<h1 class="display">Early retirement calculator<\/h1>/);
+    assert.match(early, /<h1 class="display">Can I retire early\? Early retirement calculator<\/h1>/);
+    assert.match(early, /Quick-start early retirement scenarios/);
+    assert.match(early, /Retire at 40/);
+    assert.match(early, /Retire at 55/);
+    assert.match(early, /"@type":"FAQPage"/);
+    assert.match(early, /Can I retire early\?/);
     assert.doesNotMatch(early, /fetch\(|\/api\/compute/);
 
     const ssCalc = read('social-security-early-retirement-calculator.html');
@@ -405,6 +410,14 @@ test('chubby FIRE and 4% income pages keep the arithmetic and internal links', (
     assert.match(index, /id="rule-portfolio"/);
     assert.match(index, /125,000 times 0\.04 is \$5,000/);
     assert.match(index, /4,500,000 times 0\.04 is \$180,000/);
+    assert.match(index, /href="\/4-percent-rule\/750k"/);
+    assert.match(index, /href="\/4-percent-rule\/4-million"/);
+    assert.match(index, /href="\/early-retirement-calculator"/);
+    assert.match(index, /<h1 class="display">Can I retire on the 4% rule\?<\/h1>/);
+    const indexTitle = index.match(/<title>([^<]+)<\/title>/)[1];
+    const indexDesc = index.match(/<meta name="description" content="([^"]+)"/)[1];
+    assert.ok(indexTitle.length >= 55 && indexTitle.length <= 65, `index title ${indexTitle.length}`);
+    assert.ok(indexDesc.length >= 140 && indexDesc.length <= 155, `index description ${indexDesc.length}`);
     assert.doesNotMatch(index, /fetch\(|\/api\/compute|runRetirementTrial/);
     assert.equal(annualIncome(125000, 40), 5000);
     assert.equal(annualIncome(4500000, 40), 180000);
@@ -422,11 +435,22 @@ test('chubby FIRE and 4% income pages keep the arithmetic and internal links', (
     for (const size of RULE_SIZES) {
         const html = read(`4-percent-rule/${size.slug}.html`);
         assert.match(html, new RegExp(`<link rel="canonical" href="https://firecalc.ai/4-percent-rule/${size.slug}">`));
-        assert.match(html, new RegExp(`<h1 class="display">4% rule on ${size.label.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}: how much income\\?<\\/h1>`));
+        assert.match(html, new RegExp(`<h1 class="display">Can you retire on ${size.label.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\?<\\/h1>`));
         assert.match(html, /href="\/guides\/four-percent-rule"/);
         assert.match(html, /href="\/guides\/safe-withdrawal-rate"/);
         assert.match(html, /href="\/blog\/is-the-4-percent-rule-safe-for-early-retirees"/);
         assert.match(html, /href="\/guides\/sequence-of-returns"/);
+        assert.match(html, /href="\/early-retirement-calculator"/);
+        assert.match(html, /Can you retire on /);
+        assert.match(html, /30-year retirement/);
+        assert.match(html, /40-year early retirement/);
+        assert.match(html, /Social Security/);
+        assert.match(html, /"@type":"FAQPage"/);
+        assert.match(html, new RegExp(`How long will ${size.label.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')} last at 4%\\?`));
+        const title = html.match(/<title>([^<]+)<\/title>/)[1];
+        const desc = html.match(/<meta name="description" content="([^"]+)"/)[1];
+        assert.ok(title.length >= 55 && title.length <= 65, `${size.slug} title ${title.length}`);
+        assert.ok(desc.length >= 140 && desc.length <= 155, `${size.slug} description ${desc.length}`);
         for (const tenths of RULE_RATES) {
             const annual = annualIncome(size.portfolio, tenths);
             assert.ok(html.includes('$' + annual.toLocaleString('en-US')), `${size.slug} ${tenths}`);
