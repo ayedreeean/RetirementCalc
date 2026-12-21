@@ -25,7 +25,7 @@ export const CARDS = {
     'social-security-early-retirement': ['/guides/social-security-early-retirement', 'Social Security if you retire early', '35 highest years, zero years, and the claim-age chart.'],
     'market-crash-at-retirement': ['/guides/market-crash-at-retirement', 'A crash in year one', '2000, 2008, and 2022 replayed on one plan.'],
     'coast-fire-calculator': ['/coast-fire-calculator', 'Coast FIRE calculator', 'Opens the savings tool with new contributions at zero.'],
-    'early-retirement-calculator': ['/early-retirement-calculator', 'Early retirement calculator', 'Opens a retirement at 45 and tests whether the portfolio lasts.'],
+    'early-retirement-calculator': ['/early-retirement-calculator', 'Can I retire early?', 'Free Monte Carlo calculator with crash tests, taxes, and Social Security.'],
     'fire-number-calculator': ['/fire-number-calculator', 'FIRE number calculator', 'Opens a $48,000 spending example, filled in.'],
     'lean-fire-calculator': ['/lean-fire-calculator', 'Lean FIRE calculator', 'Opens the $32,000 spending example.'],
     'barista-fire-calculator': ['/barista-fire-calculator', 'Barista FIRE calculator', 'Opens the part-time-income example.'],
@@ -306,7 +306,7 @@ export function buildPages(ctx) {
             <h2>A savings path that is aiming at 40</h2>
             <p>Age 30, $180,000 invested, $125,000 of income, $62,000 of spending, so $63,000 a year is saved. Real raises are 2%. Stocks are 80%. The goal is the 4% portfolio, $1,550,000 in today’s dollars.</p>
             <p>${shufSave(ctx, r40s)} Age ${r40s.ageMedian} is ${r40s.ageMedian - 40} year after 40 on this example. The faster 10% arrive at age ${r40s.ageP10}. The slower 10% are age ${r40s.ageP90} or later. ${histSave(r40h)} If the median is past the birthday you care about, the plan is the savings rate or the spending number, not a different label.</p>
-            <p class="callout">Compare this with <a href="/guides/retire-at-45">retiring at 45</a> and <a href="/guides/retire-at-50">retiring at 50</a>, where the historical sample has more than one window. The withdrawal-rate page compares 4%, 3.5%, and 3.25% on a fixed $1 million.</p>
+            <p class="callout">Compare this with <a href="/guides/retire-at-45">retiring at 45</a> and <a href="/guides/retire-at-50">retiring at 50</a>, where the historical sample has more than one window. The <a href="/early-retirement-calculator">early retirement calculator</a> opens this age-40 plan next to 45, 50, and 55. The withdrawal-rate page compares 4%, 3.5%, and 3.25% on a fixed $1 million.</p>
             <h2>Questions people ask next</h2>`
     });
 
@@ -356,7 +356,7 @@ export function buildPages(ctx) {
             <p>${shufSave(ctx, r45s)} The median lands on age 45. The slower 10% land at age ${r45s.ageP90} or later, which is not 45. ${histSave(r45h)} Plan closer to the slower figure if missing the birthday would break the plan.</p>
             <h2>Then 45 years of withdrawals</h2>
             <p>Age 45, the $1,750,000 in hand, $70,000 of spending, 70% stocks, 0% tax, inflation adjustments on, Social Security off. ${histRet(r45)} ${shufRet(r45sh)} Six surviving windows from the late 1970s and 1980 are a real result of this file. They are a poor stand-in for a retirement that starts in a crash this table does not contain. The <a href="/guides/sequence-of-returns">sequence of returns</a> page shows how much the ending balance moves even when every window survives.</p>
-            <p class="callout">The 3.5% portfolio for the same $70,000 is ${ctx.money(savingsNeeded(70000, 0.035))}. This page’s withdrawal buttons test the 4% portfolio, $1,750,000. The <a href="/fire-number-calculator">FIRE number calculator</a> is where you change the spending and open that portfolio.</p>
+            <p class="callout">The 3.5% portfolio for the same $70,000 is ${ctx.money(savingsNeeded(70000, 0.035))}. This page’s withdrawal buttons test the 4% portfolio, $1,750,000. The <a href="/early-retirement-calculator">early retirement calculator</a> opens this same age-45 plan. The <a href="/fire-number-calculator">FIRE number calculator</a> is where you change the spending and open that portfolio.</p>
             <h2>Questions people ask next</h2>`
     });
 
@@ -847,46 +847,64 @@ export function buildPages(ctx) {
             <h2>Questions people ask next</h2>`
     });
 
+    const r40early = ctx.R('r40Ret');
+    const r40earlySh = ctx.R('r40RetShuf');
+    const r50early = ctx.R('r50Ret');
+    const r50earlySh = ctx.R('r50RetShuf');
+    const r55early = ctx.R('r55Ret');
+    const r55earlySh = ctx.R('r55RetShuf');
+    const r45tax = ctx.R('r45RetTax');
+    const r45ss = ctx.R('r45RetSS');
+
     add({
         id: 'early-retirement-calculator',
         kind: 'landing',
         path: '/early-retirement-calculator',
         file: 'early-retirement-calculator.html',
         source: 'early-retirement-calculator',
-        targetQuery: 'early retirement calculator',
-        title: 'Early retirement calculator — FIREcalc',
-        description: `Early retirement calculator for how to retire early. The age-45 example spends $70,000 from $1.75 million. ${r45sh.successes} of 1,000 shuffled paths lasted. It runs in your browser.`,
+        targetQuery: 'can i retire early calculator',
+        title: 'Can I retire early? Early retirement calculator — FIREcalc',
+        description: 'Can I retire early? Free browser Monte Carlo calculator with historical crash tests, taxes, and Social Security. Open retire-at-40, 45, 50, or 55.',
         crumb: 'Early retirement calculator',
         eyebrow: 'Calculator',
-        h1: 'Early retirement calculator',
-        lede: `An early retirement calculator asks whether a portfolio can pay your spending for a retirement that starts before a traditional age. This one opens a retirement at 45: $70,000 a year from $1,750,000, which is 25 times spending. On the shuffled paths, ${r45sh.successes} of 1,000 kept a balance above zero for every year of the 45-year horizon. The buttons fill those inputs. Change the age and the spending after the page opens. The calculation runs in your browser.`,
+        h1: 'Can I retire early? Early retirement calculator',
+        lede: `Can I retire early is a portfolio question: can the balance pay your spending, raised with inflation, for a retirement that starts before a traditional age. This free early retirement calculator runs that test in your browser with Monte Carlo shuffled years, historical crash windows, a simple tax rate, and optional Social Security. The age-45 example spends $70,000 from $1,750,000. On the shuffled paths, ${r45sh.successes} of 1,000 lasted the 45-year horizon. Open a quick-start age below, then replace the numbers with yours.`,
         primary: ctx.link('retirement', 'r45RetShuf'),
         links: [
             { href: ctx.link('retirement', 'r45RetShuf'), label: 'Test retiring at 45' },
-            { href: ctx.link('accumulation', 'r45Save'), label: 'See the years to save it' },
+            { href: ctx.link('retirement', 'r40RetShuf'), label: 'Retire at 40' },
             { href: '/guides/retire-at-45', label: 'Read the age-45 guide', ghost: true }
         ],
-        hint: 'Social Security is off on these links. The savings example starts at 34 with $280,000 already invested. Its median path reaches $1.75 million at 45. Replace $70,000 before you treat the portfolio as yours.',
+        hint: 'Social Security is off on these links. Tax is 0% so the draw equals spending. After the calculator opens, turn on a 12% tax or a Social Security benefit if those belong in your count.',
         related: ['social-security-early-retirement-calculator', 'retire-at-40', 'retire-at-45', 'retire-at-50', 'fire-number-calculator'],
         faqs: [
-            { q: 'What does this early retirement calculator open?', a: 'A retirement at 45 with $1,750,000 and $70,000 of spending, which is 25 times spending, and a savings path that starts at 34. The buttons fill those inputs. The math runs in your browser. Change the age and the spending after the page opens.' },
+            { q: 'Can I retire early?', a: `Only a withdrawal test can say whether a given portfolio lasts. This calculator runs that test in your browser. On the age-45 example, $70,000 from $1,750,000, ${r45sh.successes} of 1,000 shuffled paths kept a balance for 45 years, and ${r45.successes} of ${r45.n} complete historical windows did. Replace the age, spending, and portfolio before you treat that count as yours.` },
+            { q: 'What does this early retirement calculator do?', a: 'It opens a prefilled retirement plan and runs Monte Carlo shuffled years plus historical cycles from 1975–2024. You can add a simple tax rate, replay named crash packs, and turn Social Security on. Nothing runs on a server.' },
             { q: 'How do you retire early in this tool?', a: `Divide the spending you need by the withdrawal rate you will test, then run that portfolio for the number of years the retirement has to last. At 4%, $70,000 a year is ${ctx.money(savingsNeeded(70000, 0.04))}. At 3.5% it is ${ctx.money(savingsNeeded(70000, 0.035))}. A multiple is not a success count. The retirement button is the test.` },
-            { q: 'What did the age-45 example do?', a: `On the shuffled paths, ${r45sh.successes} of 1,000 kept a balance above zero for every year of the 45-year horizon. On historical cycles, ${r45.successes} of ${r45.n} complete windows did. The savings example is age 34, $280,000 invested, $140,000 of income, and $70,000 of spending. On seed ${ctx.SEED}, the median path takes ${r45s.median} years.` },
-            { q: 'Where is Social Security?', a: 'Off on these links. A benefit estimate, including zero-earning years and claiming age, is the Social Security benefits page. Put a monthly amount into the retirement form only if you want it inside the success count.' },
+            { q: 'What do taxes and Social Security change?', a: `On the age-45 shuffled example, a 12% simple tax left ${r45tax.successes} of 1,000 paths, against ${r45sh.successes} of 1,000 at 0% tax. Turning on a $2,000 monthly benefit at 67 raised the count to ${r45ss.successes} of 1,000. Those are example inputs, not your tax return or an SSA benefit.` },
             { q: 'Is this a Social Security calculator?', a: 'No. This page tests a portfolio. <a href="/social-security-early-retirement-calculator">How to calculate Social Security benefits if you retire early</a> is a different page.' }
         ],
         body: `
             <h2>How to retire early, in this calculator</h2>
-            <p>The tool has two questions, and an early retirement needs both. The savings question is how many years a portfolio takes to reach a goal in today’s dollars. The retirement question is what share of paths still have a balance at the end of every year of a horizon you choose. A longer horizon is the part that makes 45 different from 65. This sample has ${r45.n} complete 45-year windows. ${histRet(r45)} That is the whole sample of that length. It is not a full-history study.</p>
+            <p>The tool has two questions, and an early retirement needs both. The savings question is how many years a portfolio takes to reach a goal in today’s dollars. The retirement question is what share of paths still have a balance at the end of every year of a horizon you choose. A longer horizon is the part that makes 45 different from 65. This sample has ${r45.n} complete 45-year windows. ${histRet(r45)} That is the whole sample of that length. It is not a full-history study. Historical crash packs replay 2000, 2008, and 2022 as single paths.</p>
             <ol>
                 <li>Set annual spending to the bills the portfolio has to cover, in today’s dollars. Health insurance and taxes belong inside that number, or you leave them out on purpose.</li>
                 <li>Divide spending by the withdrawal rate you will test. At 4%, savings are spending × 25. At 3.5%, divide spending by 0.035 and round to the nearest dollar. For $70,000, that is ${ctx.money(savingsNeeded(70000, 0.04))} and ${ctx.money(savingsNeeded(70000, 0.035))}. Neither rate is a recommendation.</li>
                 <li>Open the retirement test and read the count. Then change one input. A number you have not tested is a multiple, not a plan.</li>
             </ol>
             ${facts([['Age', '45'], ['Spending', ctx.money(70000)], ['4% portfolio', ctx.money(1750000)], ['3.5% portfolio', ctx.money(savingsNeeded(70000, 0.035))], ['Shuffled', `${r45sh.successes} of 1,000`], ['Complete windows', `${r45.successes} of ${r45.n}`]])}
-            <p>The savings button is age 34, $280,000 invested, $140,000 of income, $70,000 of spending, 75% stocks, real raises 1%, goal $1,750,000. ${shufSave(ctx, r45s)} The same inputs, and the same counts, are written up on the <a href="/guides/retire-at-45">retire-at-45 guide</a>. <a href="${ctx.link('retirement', 'r45Ret')}">Replay the ${r45.n} historical windows</a> if you want the start-year version of the withdrawal test.</p>
-            <p>Other ages use the same arithmetic and a different horizon. The <a href="/guides/retire-at-40">retire-at-40 guide</a> has one complete 50-year window in this sample. The <a href="/guides/retire-at-50">retire-at-50 guide</a> is how much you need at 50, including how much you should have saved by 50 at these rates. The <a href="/fire-number-calculator">FIRE number calculator</a> opens a $48,000 spending example so you can replace it.</p>
-            <p>Social Security is a separate estimate. <a href="/social-security-early-retirement-calculator">How to calculate Social Security benefits if you retire early</a> covers zero years in the 35-year average and the claiming-age percentage. It does not test whether the portfolio lasts. Leave the benefit off on this page when you want the portfolio to stand alone.</p>
+            <h2>Quick-start early retirement scenarios</h2>
+            <p>Each row is a 4% sketch already used on this site, planned to age 90. The links open the calculator with those inputs filled in. Social Security is off and tax is 0% so the draw equals spending. Shuffled counts use seed ${ctx.SEED} and 1,000 paths.</p>
+            <div class="guide-table-scroll"><table class="year-table"><thead><tr><th>Retire at</th><th>Spending</th><th>Portfolio</th><th>Horizon</th><th>Historical windows</th><th>Shuffled paths</th><th>Open</th></tr></thead><tbody>
+            <tr><td>40</td><td>${ctx.money(62000)}</td><td>${ctx.money(1550000)}</td><td>50 years</td><td>${r40early.successes} of ${r40early.n}</td><td>${r40earlySh.successes} of 1,000</td><td><a href="${ctx.link('retirement', 'r40RetShuf')}">Retire at 40</a></td></tr>
+            <tr><td>45</td><td>${ctx.money(70000)}</td><td>${ctx.money(1750000)}</td><td>45 years</td><td>${r45.successes} of ${r45.n}</td><td>${r45sh.successes} of 1,000</td><td><a href="${ctx.link('retirement', 'r45RetShuf')}">Retire at 45</a></td></tr>
+            <tr><td>50</td><td>${ctx.money(80000)}</td><td>${ctx.money(2000000)}</td><td>40 years</td><td>${r50early.successes} of ${r50early.n}</td><td>${r50earlySh.successes} of 1,000</td><td><a href="${ctx.link('retirement', 'r50RetShuf')}">Retire at 50</a></td></tr>
+            <tr><td>55</td><td>${ctx.money(80000)}</td><td>${ctx.money(2000000)}</td><td>35 years</td><td>${r55early.successes} of ${r55early.n}</td><td>${r55earlySh.successes} of 1,000</td><td><a href="${ctx.link('retirement', 'r55RetShuf')}">Retire at 55</a></td></tr>
+            </tbody></table></div>
+            <p>Age 40 uses the <a href="/guides/retire-at-40">retire-at-40 guide</a> example: 75% stocks, one complete 50-year window. Age 45 uses the <a href="/guides/retire-at-45">retire-at-45 guide</a>: 70% stocks. Ages 50 and 55 use $80,000 from $2,000,000 at 60% stocks, the 4% row on the <a href="/guides/retire-at-50">retire-at-50 guide</a> and the <a href="/blog/how-much-to-retire-at-40-45-50-or-55">retire-at-40-through-55 post</a>. A 35-year retirement has 16 complete windows in this file. Replace the spending before you treat a row as yours.</p>
+            <p>The savings button on the age-45 guide is age 34, $280,000 invested, $140,000 of income, $70,000 of spending, 75% stocks, real raises 1%, goal $1,750,000. ${shufSave(ctx, r45s)} <a href="${ctx.link('retirement', 'r45Ret')}">Replay the ${r45.n} historical windows</a> if you want the start-year version of the withdrawal test. <a href="${ctx.link('accumulation', 'r45Save')}">See the years to save $1.75 million</a>.</p>
+            <p>On that same age-45 shuffled plan, a 12% simple tax left ${r45tax.successes} of 1,000 paths. Adding $2,000 a month of Social Security at 67 left ${r45ss.successes} of 1,000. <a href="${ctx.link('retirement', 'r45RetTax')}">Open the 12% tax stress</a> or <a href="${ctx.link('retirement', 'r45RetSS')}">open the Social Security version</a>.</p>
+            <p>Social Security is a separate estimate. <a href="/social-security-early-retirement-calculator">How to calculate Social Security benefits if you retire early</a> covers zero years in the 35-year average and the claiming-age percentage. It does not test whether the portfolio lasts. Leave the benefit off when you want the portfolio to stand alone. Round 4% portfolios, including $750,000 and $4 million, are on the <a href="/4-percent-rule">4% rule pages</a>.</p>
             <p class="callout">This is a planning sketch, not advice. The sample starts in 1975, so 1966 and 1973–74 are absent. Fees are absent. A pension you do not type is not in the count.</p>
             <h2>Questions people ask next</h2>`
     });
@@ -1144,8 +1162,8 @@ export function buildPages(ctx) {
     for (const page of [buildRuleIndex(ctx), ...buildRulePages(ctx)]) add(page);
 
     const hubOrder = [
-        ['Calculators', 'Preset links open the retirement and savings engine in your browser. The Social Security calculator estimates zero years and claiming age on this page. The 4% rule income form only multiplies. None of them run on a server.', ['coast-fire-calculator', 'early-retirement-calculator', 'fire-number-calculator', 'lean-fire-calculator', 'chubby-fire-calculator', 'fat-fire-calculator', 'barista-fire-calculator', 'social-security-early-retirement-calculator', '4-percent-rule-income']],
-        ['4% rule income', 'Annual and monthly income at 3% to 5% for one portfolio. The index multiplies any other balance in the browser.', ['rule-500k', 'rule-1-million', 'rule-1-5-million', 'rule-2-million', 'rule-2-5-million', 'rule-3-million', 'rule-4-5-million', 'rule-5-million']],
+        ['Calculators', 'Preset links open the retirement and savings engine in your browser. The Social Security calculator estimates zero years and claiming age on this page. The 4% rule pages show income and survival odds. None of them run on a server.', ['coast-fire-calculator', 'early-retirement-calculator', 'fire-number-calculator', 'lean-fire-calculator', 'chubby-fire-calculator', 'fat-fire-calculator', 'barista-fire-calculator', 'social-security-early-retirement-calculator', '4-percent-rule-income']],
+        ['4% rule income', 'Can you retire on this portfolio? First-year 4% income, plus 30-year vs 40-year survival. The index multiplies any other balance in the browser.', ['rule-500k', 'rule-750k', 'rule-1-million', 'rule-1-5-million', 'rule-2-million', 'rule-2-5-million', 'rule-3-million', 'rule-4-million', 'rule-4-5-million', 'rule-5-million']],
         ['When and how much', 'Savings years and the portfolio those years are aiming at.', ['when-can-i-retire', 'fire-number', 'retire-at-40', 'retire-at-45', 'retire-at-50', 'retire-on-one-million', 'lean-fire', 'fat-fire', 'coast-fire']],
         ['Withdrawals and bad years', 'Rates, sequences, and the named crashes inside 1975–2024.', ['four-percent-rule', 'safe-withdrawal-rate', 'sequence-of-returns', 'market-crash-at-retirement']],
         ['Family, work, and tax', 'Kids, part-time pay, Social Security, and the conversion ladder.', ['fire-calculator-for-families', 'retiring-early-with-kids', 'barista-fire', 'social-security-early-retirement', 'roth-conversion-ladder']]
@@ -1175,7 +1193,7 @@ export function buildPages(ctx) {
         groups: hubOrder,
         faqs: [
             { q: 'Do these pages calculate on a server?', a: 'No. A guide is static HTML. The Social Security early-retirement calculator estimates zero years and claiming age in your browser and does not call a server. The other calculator buttons are share links. The browser runs the plan.' },
-            { q: 'Which page is the 4% rule?', a: 'The 4% rule guide tests a textbook 30-year case and the six stress packs. The safe withdrawal rate guide compares 4%, 3.5%, 3.25%, and 3% on one portfolio. The 4% rule income pages multiply a portfolio by 3% to 5% and show the annual and monthly dollars. They do not print a new survival count.' },
+            { q: 'Which page is the 4% rule?', a: 'The 4% rule guide tests a textbook 30-year case and the six stress packs. The safe withdrawal rate guide compares 4%, 3.5%, 3.25%, and 3% on one portfolio. The 4% rule pages show first-year income and 30-year versus 40-year survival odds for round portfolios, including $750,000 and $4 million.' },
             { q: 'Where is Coast FIRE?', a: 'The Coast FIRE guide explains the zero-contribution check. The Coast FIRE calculator opens that example directly.' },
             { q: 'Is this financial advice?', a: 'No. FIREcalc is a planning sketch. The limits of the data set are on every page and in the methodology note.' }
         ],

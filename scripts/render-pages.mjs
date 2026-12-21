@@ -436,11 +436,17 @@ for (const [file, extras] of Object.entries(legacyExtras)) {
     if (file.endsWith('coast-fire.html') && !html.includes('href="/guides/barista-fire">Barista FIRE')) {
         html = html.replace('Barista FIRE, a sabbatical', '<a href="/guides/barista-fire">Barista FIRE</a>, a sabbatical');
     }
-    if (file.endsWith('four-percent-rule.html') && !html.includes('withdrawal-rate guide')) {
+    if (file.endsWith('four-percent-rule.html') && !html.includes('href="/early-retirement-calculator">early retirement calculator')) {
         html = html.replace(
-            '<h2>Questions people ask next</h2>',
-            '<p>A longer early retirement is a different test. The <a href="/guides/safe-withdrawal-rate">withdrawal-rate guide</a> compares 4%, 3.5%, 3.25%, and 3% on one portfolio. The <a href="/guides/sequence-of-returns">sequence page</a> shows how the start year moves the ending balance even when every window survives. The <a href="/guides/market-crash-at-retirement">crash page</a> replays 2000, 2008, and 2022.</p><h2>Questions people ask next</h2>'
+            'The <a href="/guides/market-crash-at-retirement">crash page</a> replays 2000, 2008, and 2022.</p>',
+            'The <a href="/guides/market-crash-at-retirement">crash page</a> replays 2000, 2008, and 2022. The <a href="/early-retirement-calculator">early retirement calculator</a> opens retire-at-40, 45, 50, and 55 examples. Round 4% portfolios are on the <a href="/4-percent-rule">4% rule pages</a>.</p>'
         );
+        if (!html.includes('withdrawal-rate guide')) {
+            html = html.replace(
+                '<h2>Questions people ask next</h2>',
+                '<p>A longer early retirement is a different test. The <a href="/guides/safe-withdrawal-rate">withdrawal-rate guide</a> compares 4%, 3.5%, 3.25%, and 3% on one portfolio. The <a href="/guides/sequence-of-returns">sequence page</a> shows how the start year moves the ending balance even when every window survives. The <a href="/guides/market-crash-at-retirement">crash page</a> replays 2000, 2008, and 2022. The <a href="/early-retirement-calculator">early retirement calculator</a> opens retire-at-40, 45, 50, and 55 examples. Round 4% portfolios are on the <a href="/4-percent-rule">4% rule pages</a>.</p><h2>Questions people ask next</h2>'
+            );
+        }
     }
     if (file.endsWith('fire-calculator-for-families.html') && !html.includes('retiring-with-kids guide')) {
         html = html.replace(
@@ -593,8 +599,8 @@ function writeBlog() {
             <p class="eyebrow"><span class="eyebrow-dot"></span>Blog</p>
             <h1 class="display">FIRE and early-retirement blog</h1>
             <p class="byline">By <strong>FIREcalc</strong></p>
-            <p class="lede">The guides are the reference pages. These posts are dated: savings benchmarks at 45 against a FIRE number, a chubby FIRE number, a Social Security chart, a limit the IRS has published, a checklist with a real deadline, or a question about the 4% rule. Each one links a calculator with an example filled in. Nothing here runs on a server, and none of it is advice.</p>
-            <div class="hero-actions"><a class="btn btn-primary" href="/">Open a blank calculator</a><a class="btn btn-primary" href="/guides">Read the guides</a><a class="btn btn-ghost" href="/blog/rss.xml">RSS feed</a></div>
+            <p class="lede">The guides are the reference pages. These posts are dated: savings benchmarks at 45 against a FIRE number, a chubby FIRE number, a Social Security chart, a limit the IRS has published, a checklist with a real deadline, or a question about the 4% rule. Each one links a calculator with an example filled in. If the question is “can I retire early?”, open the <a href="/early-retirement-calculator">early retirement calculator</a>. Nothing here runs on a server, and none of it is advice.</p>
+            <div class="hero-actions"><a class="btn btn-primary" href="/">Open a blank calculator</a><a class="btn btn-primary" href="/early-retirement-calculator">Can I retire early?</a><a class="btn btn-ghost" href="/blog/rss.xml">RSS feed</a></div>
             <p class="hero-hint">The sample behind every calculator link is US large-cap stocks and 10-year Treasury total returns for 1975–2024. It does not include 1966 or 1973–74.</p>
         </div>
         <dl class="honesty" aria-label="Sample and method">

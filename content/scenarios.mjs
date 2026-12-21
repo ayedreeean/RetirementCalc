@@ -183,12 +183,17 @@ export const PLANS = {
     r45SaveHist: { currentAge: 34, currentSavings: 280000, income: 140000, expenses: 70000, targetAmount: 1750000, stockAllocationPercent: 75, incomeGrowthPercent: 1, simulationCount: 1000, returnMode: 'historical' },
     r45Ret: { ...baseRetirement, retirementAge: 45, retirementSavings: 1750000, annualWithdrawal: 70000, stockAllocationPercent: 70, horizonYears: 45, returnMode: 'historical' },
     r45RetShuf: { ...baseRetirement, retirementAge: 45, retirementSavings: 1750000, annualWithdrawal: 70000, stockAllocationPercent: 70, horizonYears: 45, returnMode: 'shuffled' },
+    r45RetTax: { ...baseRetirement, retirementAge: 45, retirementSavings: 1750000, annualWithdrawal: 70000, stockAllocationPercent: 70, horizonYears: 45, returnMode: 'shuffled', taxRatePercent: 12 },
+    r45RetSS: { ...baseRetirement, retirementAge: 45, retirementSavings: 1750000, annualWithdrawal: 70000, stockAllocationPercent: 70, horizonYears: 45, returnMode: 'shuffled', includeSS: true, ssMonthlyBenefit: 2000, ssClaimingAge: 67 },
 
     r50Save: { currentAge: 40, currentSavings: 520000, income: 150000, expenses: 80000, targetAmount: 2000000, stockAllocationPercent: 70, incomeGrowthPercent: 1, simulationCount: 1000, returnMode: 'shuffled' },
     r50SaveHist: { currentAge: 40, currentSavings: 520000, income: 150000, expenses: 80000, targetAmount: 2000000, stockAllocationPercent: 70, incomeGrowthPercent: 1, simulationCount: 1000, returnMode: 'historical' },
     r50Ret: { ...baseRetirement, retirementAge: 50, retirementSavings: 2000000, annualWithdrawal: 80000, stockAllocationPercent: 60, horizonYears: 40, returnMode: 'historical' },
     r50RetShuf: { ...baseRetirement, retirementAge: 50, retirementSavings: 2000000, annualWithdrawal: 80000, stockAllocationPercent: 60, horizonYears: 40, returnMode: 'shuffled' },
     r50Ret35: { ...baseRetirement, retirementAge: 50, retirementSavings: 2000000, annualWithdrawal: 70000, stockAllocationPercent: 60, horizonYears: 40, returnMode: 'shuffled' },
+
+    r55Ret: { ...baseRetirement, retirementAge: 55, retirementSavings: 2000000, annualWithdrawal: 80000, stockAllocationPercent: 60, horizonYears: 35, returnMode: 'historical' },
+    r55RetShuf: { ...baseRetirement, retirementAge: 55, retirementSavings: 2000000, annualWithdrawal: 80000, stockAllocationPercent: 60, horizonYears: 35, returnMode: 'shuffled' },
 
     swr30: { ...baseRetirement, retirementAge: 65, retirementSavings: 1000000, annualWithdrawal: 40000, stockAllocationPercent: 60, horizonYears: 30, returnMode: 'historical' },
     seq: { ...baseRetirement, retirementAge: 50, retirementSavings: 1000000, annualWithdrawal: 40000, stockAllocationPercent: 60, horizonYears: 40, returnMode: 'historical' },
