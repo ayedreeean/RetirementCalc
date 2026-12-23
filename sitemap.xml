@@ -248,9 +248,15 @@
   </url>
   <url>
     <loc>https://firecalc.ai/blog</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://firecalc.ai/blog/aca-subsidy-cliff-2027-early-retirement</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://firecalc.ai/blog/how-much-money-should-i-have-saved-by-45</loc>
@@ -302,7 +308,7 @@
   </url>
   <url>
     <loc>https://firecalc.ai/blog/rss.xml</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.3</priority>
   </url>

@@ -559,7 +559,7 @@ function writeBlog() {
     mkdirSync('blog', { recursive: true });
     const indexUrl = 'https://firecalc.ai/blog';
     const indexTitle = 'FIRE and early-retirement blog — FIREcalc';
-    const indexDescription = 'Dated posts on how much money you should have saved by 45, the chubby FIRE calculator, the Social Security early retirement penalty chart, 2027 contribution limits, retiring at 40, 45, 50, or 55, and the 4% rule. Each one opens the calculator.';
+    const indexDescription = 'Dated posts on the ACA subsidy cliff in 2027, how much money you should have saved by 45, the chubby FIRE calculator, the Social Security early retirement penalty chart, 2027 contribution limits, retiring at 40, 45, 50, or 55, and the 4% rule. Each one opens the calculator.';
     const indexGraph = {
         '@context': 'https://schema.org',
         '@graph': [
@@ -599,7 +599,7 @@ function writeBlog() {
             <p class="eyebrow"><span class="eyebrow-dot"></span>Blog</p>
             <h1 class="display">FIRE and early-retirement blog</h1>
             <p class="byline">By <strong>FIREcalc</strong></p>
-            <p class="lede">The guides are the reference pages. These posts are dated: savings benchmarks at 45 against a FIRE number, a chubby FIRE number, a Social Security chart, a limit the IRS has published, a checklist with a real deadline, or a question about the 4% rule. Each one links a calculator with an example filled in. If the question is “can I retire early?”, open the <a href="/early-retirement-calculator">early retirement calculator</a>. Nothing here runs on a server, and none of it is advice.</p>
+            <p class="lede">The guides are the reference pages. These posts are dated: the ACA subsidy cliff in 2027, savings benchmarks at 45 against a FIRE number, a chubby FIRE number, a Social Security chart, a limit the IRS has published, a checklist with a real deadline, or a question about the 4% rule. Each one links a calculator with an example filled in. If the question is “can I retire early?”, open the <a href="/early-retirement-calculator">early retirement calculator</a>. Nothing here runs on a server, and none of it is advice.</p>
             <div class="hero-actions"><a class="btn btn-primary" href="/">Open a blank calculator</a><a class="btn btn-primary" href="/early-retirement-calculator">Can I retire early?</a><a class="btn btn-ghost" href="/blog/rss.xml">RSS feed</a></div>
             <p class="hero-hint">The sample behind every calculator link is US large-cap stocks and 10-year Treasury total returns for 1975–2024. It does not include 1966 or 1973–74.</p>
         </div>
