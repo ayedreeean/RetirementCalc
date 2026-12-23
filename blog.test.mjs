@@ -37,7 +37,7 @@ test('blog index, posts, feed, sitemap, and llms.txt stay in sync', () => {
     assert.match(index, /href="\/blog\/rss\.xml"/);
     assert.match(sitemap, /<loc>https:\/\/firecalc\.ai\/blog<\/loc>/);
     assert.match(llms, /https:\/\/firecalc\.ai\/blog\)/);
-    assert.equal(BLOG_POSTS.length >= 4 && BLOG_POSTS.length <= 8, true);
+    assert.equal(BLOG_POSTS.length >= 4 && BLOG_POSTS.length <= 9, true);
 
     const rss = read('blog/rss.xml');
     assert.match(rss, /<rss version="2\.0"/);
@@ -175,6 +175,39 @@ test('blog index, posts, feed, sitemap, and llms.txt stay in sync', () => {
     assert.match(penalty, /href="\/social-security-early-retirement-calculator\?pia=2400&amp;years=35&amp;age=62"/);
     assert.match(penalty, /ssMonthlyBenefit=2400/);
     assert.match(penalty, /ssClaimingAge=62/);
+
+    const aca = read('blog/aca-subsidy-cliff-2027-early-retirement.html');
+    assert.match(aca, /ACA subsidy cliff 2027 early retirement/i);
+    assert.match(aca, /ACA Subsidy Cliff 2027: Early Retirement Income Limits/);
+    assert.match(aca, /\$63,840/);
+    assert.match(aca, /\$86,560/);
+    assert.match(aca, /\$109,280/);
+    assert.match(aca, /\$132,000/);
+    assert.match(aca, /\$6,524/);
+    assert.match(aca, /\$8,846/);
+    assert.match(aca, /\$11,168/);
+    assert.match(aca, /\$13,490/);
+    assert.match(aca, /10\.22%/);
+    assert.match(aca, /9\.96 percent/);
+    assert.match(aca, /\$15,960/);
+    assert.match(aca, /\$21,640/);
+    assert.match(aca, /questions-and-answers-on-the-premium-tax-credit/);
+    assert.match(aca, /rp-26-26\.pdf/);
+    assert.match(aca, /2026-00755/);
+    assert.match(aca, /healthcare\.gov\/income-and-household-information\/income/);
+    assert.match(aca, /bulletins\/4367295/);
+    assert.match(aca, /January 31, 2027/);
+    assert.match(aca, /February 1, 2027/);
+    assert.match(aca, /href="\/guides\/roth-conversion-ladder"/);
+    assert.match(aca, /href="\/guides\/barista-fire"/);
+    assert.match(aca, /href="\/blog\/401k-ira-hsa-contribution-limits-2027"/);
+    assert.match(aca, /href="\/blog\/year-end-fire-checklist"/);
+    assert.match(aca, /retirementAge=50/);
+    assert.match(aca, /retirementSavings=1500000/);
+    assert.match(aca, /annualWithdrawal=60000/);
+    assert.match(aca, /does not model ACA premiums or credits/);
+    assert.match(aca, /datetime="2026-12-23"/);
+    assert.doesNotMatch(aca, /of 1,000/);
 
     const saved = read('blog/how-much-money-should-i-have-saved-by-45.html');
     assert.match(saved, /how much money should i have saved by 45/i);
