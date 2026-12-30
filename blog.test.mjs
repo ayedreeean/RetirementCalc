@@ -37,7 +37,7 @@ test('blog index, posts, feed, sitemap, and llms.txt stay in sync', () => {
     assert.match(index, /href="\/blog\/rss\.xml"/);
     assert.match(sitemap, /<loc>https:\/\/firecalc\.ai\/blog<\/loc>/);
     assert.match(llms, /https:\/\/firecalc\.ai\/blog\)/);
-    assert.equal(BLOG_POSTS.length >= 4 && BLOG_POSTS.length <= 9, true);
+    assert.equal(BLOG_POSTS.length >= 4 && BLOG_POSTS.length <= 10, true);
 
     const rss = read('blog/rss.xml');
     assert.match(rss, /<rss version="2\.0"/);
@@ -175,6 +175,29 @@ test('blog index, posts, feed, sitemap, and llms.txt stay in sync', () => {
     assert.match(penalty, /href="\/social-security-early-retirement-calculator\?pia=2400&amp;years=35&amp;age=62"/);
     assert.match(penalty, /ssMonthlyBenefit=2400/);
     assert.match(penalty, /ssClaimingAge=62/);
+
+    const roth = read('blog/roth-conversion-ladder-strategy.html');
+    assert.match(roth, /roth conversion ladder strategy/i);
+    assert.match(roth, /Roth Conversion Ladder Strategy: The First Year in 2027/);
+    assert.match(roth, /href="\/guides\/roth-conversion-ladder"/);
+    assert.match(roth, /href="\/guides\/barista-fire"/);
+    assert.match(roth, /href="\/blog\/year-end-fire-checklist"/);
+    assert.match(roth, /href="\/blog\/aca-subsidy-cliff-2027-early-retirement"/);
+    assert.match(roth, /publications\/p590a/);
+    assert.match(roth, /publications\/p590b/);
+    assert.match(roth, /IR-2026-133/);
+    assert.match(roth, /rp-26-35\.pdf/);
+    assert.match(roth, /\$16,600/);
+    assert.match(roth, /\$33,200/);
+    assert.match(roth, /\$12,800/);
+    assert.match(roth, /\$52,025/);
+    assert.match(roth, /healthcare\.gov\/income-and-household-information\/income/);
+    assert.match(roth, /does not track IRA accounts, conversion years, or the 10% additional tax/);
+    assert.match(roth, /retirementAge=45/);
+    assert.match(roth, /retirementSavings=1000000/);
+    assert.match(roth, /annualWithdrawal=40000/);
+    assert.match(roth, /datetime="2026-12-30"/);
+    assert.doesNotMatch(roth, /of 1,000/);
 
     const aca = read('blog/aca-subsidy-cliff-2027-early-retirement.html');
     assert.match(aca, /ACA subsidy cliff 2027 early retirement/i);
